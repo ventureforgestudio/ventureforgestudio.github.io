@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VENTURE FORGE // STUDIO v3.2 — Multi-Source Signal Bounty & Gig Terminal</title>
+  <title>VENTURE FORGE // STUDIO v3.3 — Multi-Source Signal Bounty & Gig Terminal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -167,10 +167,10 @@
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">VENTURE FORGE <span class="text-emerald-400 font-mono text-xs">// STUDIO</span></h1>
             <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 beacon-dot"></span>
-              v3.2 MULTI-SOURCE
+              v3.3 QUICK-GIG & BOUNTY
             </span>
           </div>
-          <p class="text-[11px] text-zinc-400 font-mono truncate max-w-[260px] sm:max-w-none">GitHub + Remotive + Jobicy + Arbeitnow &bull; Noise &amp; Heavy-Spec Filtered</p>
+          <p class="text-[11px] text-zinc-400 font-mono truncate max-w-[260px] sm:max-w-none">Bounties, Quick Gigs &amp; Fast Payouts &bull; Full-Time Roles Filtered</p>
         </div>
       </div>
 
@@ -233,9 +233,9 @@
             <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono uppercase tracking-wider mb-1.5">
               <span>ALL-SOURCE SIGNAL ENGINE // BOT-MIRROR &amp; HEAVY-SPEC BLOCKED</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">High-Signal Bounties, Writing Gigs &amp; Remote Contracts</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Bounties, Freelance Writing &amp; Quick Payout Gigs</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-              Scans <strong>GitHub, Remotive, Jobicy, and Arbeitnow</strong> together while automatically dropping <code class="text-rose-300 font-mono">bounty-bot</code> mirrors, <code class="text-rose-300 font-mono">$0</code> posts, AI-agent traps, and heavy HIP/benchmark specs.
+              Prioritizes <strong>bounties, freelance writing/copy gigs, hourly/fixed tasks, and quick payouts</strong> while filtering out full-time salaried roles, bot mirrors, <code class="text-rose-300 font-mono">$0</code> posts, and heavy HIP specs.
             </p>
           </div>
 
@@ -260,7 +260,7 @@
         <!-- Quick Scan Presets -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 shrink-0 mr-1">Quick Scans:</span>
-          <button onclick="applyPreset('Copywriting & Content', 'remote', 'writing', 'copywriter content writer seo')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
+          <button onclick="applyPreset('Copywriting & Content', 'remote', 'writing', 'copywriter writer content')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
             Copywriting &amp; Content
           </button>
           <button onclick="applyPreset('Python & Scripts', 'all', 'python', 'python script api cli')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
@@ -784,6 +784,7 @@
     // SIGNAL SCORING & STRICT NOISE FILTER
     // =========================================================================
     function scoreAndFilterListing(item) {
+      const titleLower = (item.title || '').toLowerCase();
       const combined = `${item.title || ''} ${item.org || ''} ${item.body || ''} ${(item.labels || []).join(' ')}`.toLowerCase();
       const titleAndBody = `${item.title || ''} ${item.body || ''}`.toLowerCase();
 
@@ -815,8 +816,17 @@
         return null;
       }
 
-      // 2. Score practical, actionable signal
+      // 2. Score quick gigs, bounties, freelance writing & fast deliverables highest
       let score = 50;
+
+      // Penalize heavy full-time corporate / executive roles so quick gigs & bounties rise to the top
+      const corporateRoleTerms = [
+        'vp ', 'vice president', 'head of ', 'director', 'chief ', 'tech lead',
+        'principal ', 'staff ', 'senior data engineer', 'full-stack rails'
+      ];
+      if (corporateRoleTerms.some(r => titleLower.includes(r))) {
+        score -= 30;
+      }
 
       // Penalize massive academic/research/HIP/conformance specs
       const heavyTerms = [
@@ -829,18 +839,24 @@
         score -= heavyHits * 25;
       }
 
-      // Reward clear practical keywords (writing, copy, python, api, docs, fix, remote)
-      const actionableTerms = [
+      // Boost quick-win gigs: bounties, freelance, contract, hourly, copywriting, scripts, fixes
+      const quickGigTerms = [
+        'bounty', 'freelance', 'contract', 'gig', 'task', 'per 100 words', '/hour',
         'copywriter', 'content', 'writer', 'writing', 'seo', 'copy',
         'python', 'script', 'api', 'webhook', 'cli', 'docs', 'documentation',
-        'fix', 'bug', 'frontend', 'react', 'remote', 'contract', 'freelance'
+        'fix', 'bug', 'patch', 'audit'
       ];
-      const hits = actionableTerms.filter(t => combined.includes(t)).length;
-      score += Math.min(30, hits * 5);
+      const hits = quickGigTerms.filter(t => combined.includes(t)).length;
+      score += Math.min(35, hits * 6);
+
+      // Boost GitHub bounties (usually fast scoped tasks with direct USDC/USD rewards)
+      if (item.source === 'GitHub') {
+        score += 14;
+      }
 
       // Reward explicit dollar/USDC figure
       if ((item.rewardUsd || 0) > 0) {
-        score += 12;
+        score += 10;
       }
 
       // Reward low competition on GitHub issues
@@ -849,9 +865,9 @@
         else if (item.comments > 8) score -= 12;
       }
 
-      if (score < 40) return null;
+      if (score < 42) return null;
 
-      return { ...item, signalScore: Math.min(99, Math.max(40, score)) };
+      return { ...item, signalScore: Math.min(99, Math.max(42, score)) };
     }
 
     // =========================================================================
