@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VENTURE FORGE // STUDIO v3.5 — Multi-Source Signal Bounty & Gig Terminal</title>
+  <title>VENTURE FORGE // STUDIO v3.6 — Exact Signal Bounty &amp; Writing Scanner</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -83,7 +83,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-mono text-zinc-400 mb-1">USD &rarr; NGN Rate (&#8358; per $1)</label>
-            <input id="prof-ngn-rate" type="number" step="1" min="1" placeholder="1650" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-emerald-300 font-mono text-xs" />
+            <input id="prof-ngn-rate" type="number" step="1" min="1" placeholder="1370" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-emerald-300 font-mono text-xs" />
           </div>
         </div>
         <div>
@@ -128,7 +128,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-[11px] font-mono text-zinc-400 mb-1">Client / Source</label>
-            <input id="cust-org" type="text" placeholder="e.g. Direct Client / Remote" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400" />
+            <input id="cust-org" type="text" placeholder="e.g. Direct Client / Worldwide" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400" />
           </div>
           <div>
             <label class="block text-[11px] font-mono text-zinc-400 mb-1">Reward / Value ($ USD)</label>
@@ -167,10 +167,10 @@
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">VENTURE FORGE <span class="text-emerald-400 font-mono text-xs">// STUDIO</span></h1>
             <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 beacon-dot"></span>
-              v3.5 WRITING & DELIVERY POLISH
+              v3.6 EXACT SIGNAL SCANNER
             </span>
           </div>
-          <p class="text-[11px] text-zinc-400 font-mono truncate max-w-[260px] sm:max-w-none">Bounties, Quick Gigs &amp; Fast Payouts &bull; Full-Time Roles Filtered</p>
+          <p class="text-[11px] text-zinc-400 font-mono truncate max-w-[260px] sm:max-w-none">Worldwide &bull; Writing, Copy, Content, Scripts &amp; Bounties Only</p>
         </div>
       </div>
 
@@ -225,114 +225,54 @@
   <!-- ===================================================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- VIEW 1: 1. BOUNTY RADAR -->
+    <!-- VIEW 1: 1. BOUNTY RADAR (FOCUSED, AUTOMATIC EXACT MATCH) -->
     <section id="view-radar" class="workspace-view space-y-5">
-      <div class="bg-obsidian-900/95 border border-obsidian-700 rounded-2xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div class="bg-obsidian-900/95 border border-obsidian-700 rounded-2xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono uppercase tracking-wider mb-1.5">
-              <span>ALL-SOURCE SIGNAL ENGINE // BOT-MIRROR &amp; HEAVY-SPEC BLOCKED</span>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono uppercase tracking-wider mb-1">
+              <span>WORLDWIDE &bull; EXACT LANE LOCK &bull; NOISE &amp; PAYWALL BLOCKED</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Bounties, Freelance Writing &amp; Quick Payout Gigs</h2>
-            <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-              Prioritizes <strong>bounties, freelance writing/copy gigs, hourly/fixed tasks, and quick payouts</strong> while filtering out full-time salaried roles, bot mirrors, <code class="text-rose-300 font-mono">$0</code> posts, and heavy HIP specs.
+            <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Active Matching Gigs &amp; Bounties</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">
+              Pre-filtered to <strong>worldwide/open gigs</strong> in writing, copywriting, content/video, scripts, web/API tasks, and bounties.
             </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center bg-obsidian-950 p-1 rounded-xl border border-obsidian-700">
-              <button id="src-btn-all" onclick="switchSource('all')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition">
-                All Sources
-              </button>
-              <button id="src-btn-github" onclick="switchSource('github')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition">
-                GitHub
-              </button>
-              <button id="src-btn-remote" onclick="switchSource('remote')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition">
-                Remote Boards
-              </button>
-            </div>
+          <div class="flex items-center gap-2 shrink-0">
             <button onclick="openModal('modal-custom-gig')" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-amber-300 transition">
-              + Custom Gig URL
+              + Custom Gig
             </button>
-          </div>
-        </div>
-
-        <!-- Quick Scan Presets -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 shrink-0 mr-1">Quick Scans:</span>
-          <button onclick="applyPreset('Copywriting & Content', 'remote', 'writing', 'copywriter writer content')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
-            Copywriting &amp; Content
-          </button>
-          <button onclick="applyPreset('Python & Scripts', 'all', 'python', 'python script api cli')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
-            Python &amp; Scripts
-          </button>
-          <button onclick="applyPreset('Web & APIs', 'all', 'frontend', 'api webhook frontend react')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
-            Web &amp; APIs
-          </button>
-          <button onclick="applyPreset('Docs & Fixes', 'github', 'docs', 'documentation fix bug')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-amber-300 transition">
-            Docs &amp; Fixes
-          </button>
-        </div>
-
-        <!-- Category Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="selectCategory('all')" data-cat="all" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">All Signal</button>
-          <button onclick="selectCategory('writing')" data-cat="writing" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Copy &amp; Content</button>
-          <button onclick="selectCategory('python')" data-cat="python" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Python &amp; Scripts</button>
-          <button onclick="selectCategory('frontend')" data-cat="frontend" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Web &amp; APIs</button>
-          <button onclick="selectCategory('security')" data-cat="security" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Security &amp; Audits</button>
-          <button onclick="selectCategory('docs')" data-cat="docs" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Docs &amp; Fixes</button>
-        </div>
-
-        <!-- Search, Tag Mode, Sort, Scan Button -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <div class="sm:col-span-5 relative">
-            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-            </svg>
-            <input
-              id="radar-keyword"
-              type="text"
-              placeholder="Search what you want (e.g., copywriter, python, api, fix)..."
-              onkeydown="if(event.key==='Enter') runScanner()"
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-white placeholder-zinc-500"
-            />
-          </div>
-
-          <div class="sm:col-span-3">
-            <select id="radar-label" onchange="runScanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-zinc-200">
-              <option value="bounty">Signal + Bounty / Paid</option>
-              <option value="reward">Tag: reward / paid</option>
-              <option value="grant">Tag: grant / contract</option>
-              <option value="help">Help Wanted / Open Gigs</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-2">
-            <select id="radar-sort" onchange="runScanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-zinc-200">
-              <option value="signal">Highest Signal</option>
-              <option value="created">Newest First</option>
-              <option value="updated">Most Active</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-2">
-            <button onclick="runScanner()" class="w-full h-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <button onclick="runScanner()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-xs transition active:scale-95 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              <span>Scan All</span>
+              <span>Rescan Now</span>
             </button>
           </div>
+        </div>
+
+        <!-- Compact Search Bar Only (No Extra Clutter) -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="radar-keyword"
+            type="text"
+            placeholder="Optional narrow filter (e.g. copywriter, python, api, youtube, bounty) — leave blank for all exact matches..."
+            onkeydown="if(event.key==='Enter') runScanner()"
+            class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-white placeholder-zinc-500"
+          />
         </div>
 
         <!-- Status Strip -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-obsidian-800 text-[11px] font-mono">
           <div class="flex items-center gap-2">
             <span id="radar-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="radar-status" class="text-zinc-300">Ready to scan multi-source opportunities...</span>
+            <span id="radar-status" class="text-zinc-300">Scanning worldwide signal feeds...</span>
           </div>
-          <span id="radar-count" class="text-zinc-400">0 signal matches</span>
+          <span id="radar-count" class="text-emerald-400 font-bold">0 exact matches</span>
         </div>
       </div>
 
@@ -354,7 +294,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a id="st-ext-link" href="https://github.com/search?q=label%3Abounty+state%3Aopen+-repo%3Aalfrexo95%2Fbounty-bot&type=issues" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-zinc-200 transition flex items-center gap-1.5">
+          <a id="st-ext-link" href="https://remotive.com/remote-jobs/writing" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-zinc-200 transition flex items-center gap-1.5">
             <span>Source Page</span>
             <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
           </a>
@@ -486,6 +426,7 @@
             <div>
               <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Spec Type</label>
               <select id="eng-spec-type" onchange="buildDeliverableText()" class="w-full px-3 py-2 rounded-lg bg-obsidian-950 border border-obsidian-700 text-xs text-white">
+                <option value="Editorial & Content Brief">Editorial &amp; Content Brief</option>
                 <option value="Technical Architecture Spec">Technical Architecture Spec</option>
                 <option value="Integration & Setup Guide">Integration &amp; Setup Guide</option>
               </select>
@@ -493,6 +434,7 @@
             <div>
               <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Reader Level</label>
               <select id="eng-spec-level" onchange="buildDeliverableText()" class="w-full px-3 py-2 rounded-lg bg-obsidian-950 border border-obsidian-700 text-xs text-white">
+                <option value="Editorial & Content Team">Editorial &amp; Content Team</option>
                 <option value="Maintainers & Engineers">Maintainers &amp; Engineers</option>
                 <option value="End Users & Integrators">End Users &amp; Integrators</option>
               </select>
@@ -610,11 +552,12 @@
         source: 'Signal Gigs',
         title: 'SEO Product Descriptions & Landing Page Copy Kit',
         org: 'ventureforgestudio / content-ops',
+        location: 'Worldwide / Remote',
         url: 'https://remotive.com/remote-jobs/writing',
         rewardText: '$140 Fixed',
         rewardUsd: 140,
-        signalScore: 92,
-        labels: ['copywriting', 'seo', 'content'],
+        signalScore: 95,
+        labels: ['worldwide', 'copywriting', 'seo'],
         createdAt: new Date().toISOString(),
         body: 'Write clear, conversion-focused product descriptions and landing page sections with natural search intent, scannable formatting, and zero AI filler.'
       },
@@ -623,11 +566,12 @@
         source: 'Signal Gigs',
         title: 'Python Webhook Verifier & Retry Queue Worker',
         org: 'ventureforgestudio / automation-kits',
+        location: 'Worldwide / Remote',
         url: 'https://github.com/search?q=python+webhook+label%3Abounty+state%3Aopen+-repo%3Aalfrexo95%2Fbounty-bot&type=issues',
         rewardText: '$120 Bounty',
         rewardUsd: 120,
-        signalScore: 88,
-        labels: ['python', 'webhook', 'script'],
+        signalScore: 91,
+        labels: ['worldwide', 'python', 'webhook'],
         createdAt: new Date().toISOString(),
         body: 'Build a clean Python module that validates HMAC signatures on incoming JSON webhooks, retries transient HTTP failures with exponential backoff, and logs structured results.'
       },
@@ -636,11 +580,12 @@
         source: 'Signal Gigs',
         title: 'REST API Endpoint Latency & Uptime Auditor Script',
         org: 'ventureforgestudio / ops-tools',
+        location: 'Worldwide / Remote',
         url: 'https://github.com/search?q=api+audit+label%3Abounty+state%3Aopen+-repo%3Aalfrexo95%2Fbounty-bot&type=issues',
         rewardText: '$150 Bounty',
         rewardUsd: 150,
-        signalScore: 85,
-        labels: ['api', 'audit', 'cli'],
+        signalScore: 88,
+        labels: ['worldwide', 'api', 'script'],
         createdAt: new Date().toISOString(),
         body: 'Create a lightweight script that checks HTTP/HTTPS endpoints, measures response time and status codes, flags anomalies, and outputs a clean JSON/Markdown report.'
       }
@@ -648,8 +593,6 @@
 
     const appState = {
       tab: 'radar',
-      source: 'all',        // 'all' | 'github' | 'remote'
-      category: 'all',
       engine: 'code',
       currency: 'USD',
       ledgerFilter: 'All',
@@ -658,7 +601,7 @@
       ledger: [],
       profile: {
         github: '@agwufreemans24lu-cell',
-        ngnRate: 1650,
+        ngnRate: 1370,
         wallet: '',
         email: 'agwufreemans24lu@gmail.com',
         signoff: 'Delivered and verified cleanly. Ready for review and payout release.'
@@ -781,55 +724,29 @@
     }
 
     // =========================================================================
-    // SIGNAL SCORING & STRICT NOISE FILTER
+    // v3.6 EXACT SIGNAL FILTER: WORLDWIDE + TARGET LANES + NO NOISE/PAYWALLS
     // =========================================================================
     function scoreAndFilterListing(item) {
       const titleLower = (item.title || '').toLowerCase();
-      const combined = `${item.title || ''} ${item.org || ''} ${item.body || ''} ${(item.labels || []).join(' ')}`.toLowerCase();
-      const titleAndBody = `${item.title || ''} ${item.body || ''}`.toLowerCase();
+      const locLower = (item.location || '').toLowerCase();
+      const bodyLower = (item.body || '').toLowerCase();
+      const combined = `${titleLower} ${locLower} ${(item.org || '').toLowerCase()} ${bodyLower} ${(item.labels || []).join(' ').toLowerCase()}`;
 
-      // 1. Block bot-mirrors, contradictory AI traps, $0 rewards & noise
-      const hardBlockPhrases = [
-        'bounty-bot',
-        'bounty encontrado en web3',
-        'monto: ver enlace',
-        'proposed verified solution',
-        'we do not accept human-written solutions',
-        'this task is created by an ai agent',
-        'an ai agent for every human-looking bounty',
-        'monto: $0',
-        'reward: $0',
-        'bounty reward: $0',
-        'janzeer',
-        'follow on tiktok',
-        'retweet to win'
-      ];
-      if (hardBlockPhrases.some(p => combined.includes(p))) {
-        return null;
-      }
+      if ((item.body || '').trim().length < 30) return null;
 
-      if (/(?<!\d)\$0(?:\.00)?(?!\d)/.test(titleAndBody) && !/\$[1-9]/.test(titleAndBody)) {
-        return null;
-      }
-
-      if ((item.body || '').trim().length < 30) {
-        return null;
-      }
-
-      // 2. Score quick gigs, bounties, freelance writing & fast deliverables highest
-      let score = 50;
-
-      // Penalize heavy full-time corporate / executive roles so quick gigs & bounties rise to the top
-      const corporateRoleTerms = [
-        'vp ', 'vice president', 'head of ', 'director', 'chief ', 'tech lead',
-        'principal ', 'staff ', 'senior data engineer', 'full-stack rails'
-      ];
-      if (corporateRoleTerms.some(r => titleLower.includes(r))) {
-        score -= 30;
-      }
-
-      // Hard-drop heavy AI/ML research & benchmark bounties (like tensor/world-model/continual-learning specs)
-      const heavyResearchDropTerms = [
+      // 1. Hard-block paywalls, fee traps, bots, non-English/EU tags, region locks & heavy roles
+      const hardBlock = [
+        'iapwe', 'may require payment', 'pay to apply', 'membership fee',
+        'bounty-bot', 'bounty encontrado en web3', 'monto: ver enlace',
+        'proposed verified solution', 'we do not accept human-written solutions',
+        'this task is created by an ai agent', 'an ai agent for every human-looking bounty',
+        'monto: $0', 'reward: $0', 'bounty reward: $0', 'janzeer',
+        'follow on tiktok', 'retweet to win',
+        'm/w/d', 'w/m/d', 'werkstudent', 'german-speaking', 'deutsch',
+        'berlin', 'munich', 'stuttgart', 'zurich', 'vienna',
+        'united states', 'us only', 'us remote', 'usa only', 'u.s. only',
+        'canada only', 'uk only', 'united kingdom only', 'eu only',
+        'lpn', 'lvn', 'nurse', 'anesthesia', 'board-certified', 'intern',
         'world model', 'world-model', 'continual learning', 'continual-learning',
         'tensor primitives', 'latent-model', 'belief graphs', 'test-time adaptation',
         'action-conditioned', 'active inference', 'epistemic planning',
@@ -837,49 +754,59 @@
         'hip-0511', 'hip-1145', 'hip-1334', 'hip-1105', 'hip-1403', 'hip-0007',
         'full-time, permanent'
       ];
-      if (heavyResearchDropTerms.some(t => combined.includes(t))) {
+      if (hardBlock.some(p => combined.includes(p))) return null;
+
+      if (/(?<!\d)\$0(?:\.00)?(?!\d)/.test(`${titleLower} ${bodyLower}`) && !/\$[1-9]/.test(`${titleLower} ${bodyLower}`)) {
         return null;
       }
 
-      // Boost explicit hourly, per-word, fixed, or gig/writing/script tasks
-      if (/\/hour|per 100 words|fixed|freelance|copywriter|content writer|script|python|webhook|api/i.test(combined)) {
-        score += 18;
-      }
+      // Reject explicit single-country restrictions unless worldwide/global is explicitly stated
+      const hasCountryRestriction =
+        /\b(united states|usa|u\.s\.|uk|united kingdom|germany|canada|australia|france|spain|netherlands)\b/.test(locLower) &&
+        !/\b(worldwide|global|anywhere|international)\b/.test(combined);
+      if (hasCountryRestriction) return null;
 
-      // Penalize huge annual salary ranges ($50k+, $100k+) so quick gigs & hourly/fixed tasks rise
-      if (/\$\s?\d{2,3}k/i.test(item.rewardText || '')) {
-        score -= 22;
-      }
-
-      // Boost quick-win gigs: bounties, freelance, contract, hourly, copywriting, scripts, fixes
-      const quickGigTerms = [
-        'bounty', 'freelance', 'contract', 'gig', 'task', 'per 100 words', '/hour',
-        'copywriter', 'content', 'writer', 'writing', 'seo', 'copy',
-        'python', 'script', 'api', 'webhook', 'cli', 'docs', 'documentation',
-        'fix', 'bug', 'patch', 'audit'
+      // 2. Must match target lanes (writing, copy, content/video, scripts, web/API, bounties)
+      const targetLaneTerms = [
+        'copywriter', 'copywriting', 'freelance writer', 'content writer', 'content creator',
+        'youtube', 'video', 'script', 'python', 'automation', 'api', 'webhook', 'cli',
+        'bounty', 'freelance', 'contract', 'hourly', 'per word', 'per 100 words',
+        'fixed', 'docs', 'documentation', 'bug', 'fix', 'patch', 'audit', 'seo'
       ];
-      const hits = quickGigTerms.filter(t => combined.includes(t)).length;
-      score += Math.min(35, hits * 6);
+      const laneHits = targetLaneTerms.filter(t => combined.includes(t));
+      if (laneHits.length === 0) return null;
 
-      // Boost GitHub bounties (usually fast scoped tasks with direct USDC/USD rewards)
-      if (item.source === 'GitHub') {
-        score += 14;
-      }
+      // Demote heavy full-time corporate/engineering/management titles
+      const heavyCorporateTitles = [
+        'full-stack developer', 'full-stack engineer', 'senior react', 'lead ai engineer',
+        'data engineer', 'platform engineer', 'erp specialist', 'head of marketing',
+        'tier iii', 'client service manager', 'vp ', 'vice president', 'director',
+        'chief ', 'principal ', 'staff '
+      ];
+      if (heavyCorporateTitles.some(r => titleLower.includes(r))) return null;
 
-      // Reward explicit dollar/USDC figure
-      if ((item.rewardUsd || 0) > 0) {
+      let score = 55;
+
+      // Worldwide / global / remote signal boost
+      if (/\b(worldwide|global|anywhere|international)\b/.test(combined)) {
+        score += 20;
+      } else if (/\bremote\b/.test(combined)) {
         score += 10;
       }
 
-      // Reward low competition on GitHub issues
-      if (typeof item.comments === 'number') {
-        if (item.comments <= 2) score += 10;
-        else if (item.comments > 8) score -= 12;
+      score += Math.min(25, laneHits.length * 6);
+
+      if (/\/hour|per 100 words|per word|fixed|bounty|freelance/i.test(combined)) {
+        score += 12;
       }
+      if (item.source === 'GitHub') score += 10;
+      if ((item.rewardUsd || 0) > 0) score += 8;
+      if (typeof item.comments === 'number' && item.comments <= 2) score += 6;
+      if (/\$\s?\d{2,3}k/i.test(item.rewardText || '')) score -= 18;
 
-      if (score < 42) return null;
+      if (score < 62) return null;
 
-      return { ...item, signalScore: Math.min(99, Math.max(42, score)) };
+      return { ...item, signalScore: Math.min(99, score) };
     }
 
     // =========================================================================
@@ -892,7 +819,7 @@
       } catch (e) {}
 
       document.getElementById('prof-github').value = appState.profile.github || '';
-      document.getElementById('prof-ngn-rate').value = appState.profile.ngnRate || 1650;
+      document.getElementById('prof-ngn-rate').value = appState.profile.ngnRate || 1370;
       document.getElementById('prof-wallet').value = appState.profile.wallet || '';
       document.getElementById('prof-email').value = appState.profile.email || '';
       document.getElementById('prof-signoff').value = appState.profile.signoff || '';
@@ -902,7 +829,7 @@
     function savePayoutProfile() {
       appState.profile = {
         github: document.getElementById('prof-github').value.trim() || '@agwufreemans24lu-cell',
-        ngnRate: Math.max(1, parseFloat(document.getElementById('prof-ngn-rate').value) || 1650),
+        ngnRate: Math.max(1, parseFloat(document.getElementById('prof-ngn-rate').value) || 1370),
         wallet: document.getElementById('prof-wallet').value.trim(),
         email: document.getElementById('prof-email').value.trim(),
         signoff: document.getElementById('prof-signoff').value.trim() || 'Delivered and verified cleanly. Ready for review and payout release.'
@@ -940,76 +867,24 @@
     function formatCurrency(usdVal) {
       const n = Number(usdVal) || 0;
       if (appState.currency === 'NGN') {
-        const ngn = n * (Number(appState.profile.ngnRate) || 1650);
+        const ngn = n * (Number(appState.profile.ngnRate) || 1370);
         return `\u20A6${ngn.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
       }
       return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
     // =========================================================================
-    // RADAR MULTI-SOURCE SCANNER
+    // RADAR SCANNER (AUTOMATIC EXACT TARGETS)
     // =========================================================================
-    function syncSourceButtons() {
-      const map = {
-        all: document.getElementById('src-btn-all'),
-        github: document.getElementById('src-btn-github'),
-        remote: document.getElementById('src-btn-remote')
-      };
-      Object.entries(map).forEach(([k, el]) => {
-        if (!el) return;
-        if (k === appState.source) {
-          el.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition';
-        } else {
-          el.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition';
-        }
-      });
-    }
-
-    function switchSource(src) {
-      appState.source = src;
-      syncSourceButtons();
-      runScanner();
-    }
-
-    function selectCategory(cat) {
-      appState.category = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        } else {
-          btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white';
-        }
-      });
-      runScanner();
-    }
-
-    function applyPreset(label, source, category, kw) {
-      appState.source = source;
-      appState.category = category;
-      document.getElementById('radar-keyword').value = kw;
-      syncSourceButtons();
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.dataset.cat === category) {
-          btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        } else {
-          btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white';
-        }
-      });
-      showToast(`Preset: ${label}`);
-      runScanner();
-    }
-
     async function runScanner() {
       const kw = document.getElementById('radar-keyword').value.trim();
-      const tagMode = document.getElementById('radar-label').value;
-      const sort = document.getElementById('radar-sort').value;
       const dot = document.getElementById('radar-dot');
       const status = document.getElementById('radar-status');
       const count = document.getElementById('radar-count');
       const grid = document.getElementById('radar-cards');
 
       dot.className = 'w-2 h-2 rounded-full bg-amber-400 beacon-dot';
-      status.textContent = 'Scanning multiple live feeds with signal filter...';
+      status.textContent = 'Scanning live feeds for exact worldwide matches...';
 
       grid.innerHTML = Array.from({ length: 6 }).map(() => `
         <div class="bg-obsidian-900 border border-obsidian-800 rounded-2xl p-5 space-y-3 animate-pulse">
@@ -1020,15 +895,12 @@
         </div>
       `).join('');
 
-      const tasks = [];
-      if (appState.source === 'all' || appState.source === 'github') {
-        tasks.push(fetchGitHubItems(kw, tagMode, sort));
-      }
-      if (appState.source === 'all' || appState.source === 'remote') {
-        tasks.push(fetchRemotiveItems(kw));
-        tasks.push(fetchJobicyItems(kw));
-        tasks.push(fetchArbeitnowItems(kw));
-      }
+      const tasks = [
+        fetchGitHubItems(kw),
+        fetchRemotiveItems(kw),
+        fetchJobicyItems(kw),
+        fetchArbeitnowItems(kw)
+      ];
 
       const settled = await Promise.allSettled(tasks);
       let combinedRaw = [];
@@ -1040,7 +912,6 @@
         }
       });
 
-      // Deduplicate by URL
       const seen = new Set();
       const uniqueRaw = combinedRaw.filter(item => {
         if (!item.url || seen.has(item.url)) return false;
@@ -1050,43 +921,26 @@
 
       const scored = uniqueRaw
         .map(scoreAndFilterListing)
-        .filter(Boolean);
+        .filter(Boolean)
+        .sort((a, b) => (b.signalScore || 0) - (a.signalScore || 0));
 
-      if (sort === 'created') {
-        scored.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
-      } else {
-        scored.sort((a, b) => (b.signalScore || 0) - (a.signalScore || 0));
-      }
+      const fallbackScored = FALLBACK_SIGNAL_GIGS.filter(g => {
+        if (!kw) return true;
+        return `${g.title} ${g.body} ${(g.labels || []).join(' ')}`.toLowerCase().includes(kw.toLowerCase());
+      });
 
-      appState.listings = scored.length ? scored.slice(0, 24) : FALLBACK_SIGNAL_GIGS;
+      appState.listings = scored.length ? scored.slice(0, 18) : fallbackScored;
 
       dot.className = liveFeedsOk > 0 ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
-      status.textContent = scored.length
-        ? `MULTI-SOURCE SIGNAL (${liveFeedsOk} feeds active) • ${new Date().toLocaleTimeString()}`
-        : `SIGNAL CURATED SET • Showing high-signal tasks`;
-      count.textContent = `${appState.listings.length} signal matches`;
+      status.textContent = `v3.6 EXACT FILTER (${liveFeedsOk} feeds active) • ${new Date().toLocaleTimeString()}`;
+      count.textContent = `${appState.listings.length} exact matches`;
       renderRadarCards();
     }
 
-    async function fetchGitHubItems(kw, tagMode, sort) {
-      const catMap = {
-        all: '',
-        writing: 'copywriting OR content OR docs',
-        python: 'python script OR cli',
-        frontend: 'api OR webhook OR react',
-        security: 'security OR audit OR fix',
-        docs: 'documentation OR readme OR fix'
-      };
-      const labelFilter = tagMode === 'reward'
-        ? 'label:reward'
-        : tagMode === 'grant'
-        ? 'label:grant'
-        : tagMode === 'help'
-        ? 'label:"help wanted"'
-        : 'label:bounty';
-      const ghSort = sort === 'updated' ? 'updated' : 'created';
-      const query = `is:issue is:open ${labelFilter} -repo:alfrexo95/bounty-bot ${kw} ${catMap[appState.category] || ''}`.trim();
-      const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=${ghSort}&order=desc&per_page=15`;
+    async function fetchGitHubItems(kw) {
+      const extra = kw ? kw : '(copywriter OR writing OR content OR python OR script OR webhook OR api OR fix OR docs)';
+      const query = `is:issue is:open label:bounty -repo:alfrexo95/bounty-bot ${extra}`.trim();
+      const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=created&order=desc&per_page=15`;
 
       const res = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } });
       if (!res.ok) throw new Error(`GitHub ${res.status}`);
@@ -1100,6 +954,7 @@
           source: 'GitHub',
           title: it.title,
           org: repo || 'GitHub Repo',
+          location: 'Worldwide / Open',
           url: it.html_url,
           rewardText: rw.text,
           rewardUsd: rw.usd,
@@ -1112,23 +967,13 @@
     }
 
     async function fetchRemotiveItems(kw) {
-      const catMap = {
-        all: '',
-        writing: 'writing',
-        python: 'software-dev',
-        frontend: 'software-dev',
-        security: 'devops',
-        docs: 'writing'
-      };
-      const qs = new URLSearchParams();
-      if (catMap[appState.category]) qs.set('category', catMap[appState.category]);
+      const qs = new URLSearchParams({ limit: '20' });
       if (kw) qs.set('search', kw.split(/\s+/)[0]);
-      qs.set('limit', '15');
 
       const res = await fetch(`https://remotive.com/api/remote-jobs?${qs.toString()}`);
       if (!res.ok) throw new Error(`Remotive ${res.status}`);
       const data = await res.json();
-      return (data.jobs || []).slice(0, 15).map(j => {
+      return (data.jobs || []).slice(0, 20).map(j => {
         const plain = (j.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.title, j.salary || '', []);
         return {
@@ -1136,10 +981,11 @@
           source: 'Remotive',
           title: j.title,
           org: j.company_name || 'Remote Client',
+          location: j.candidate_required_location || 'Remote',
           url: j.url,
           rewardText: j.salary || rw.text,
           rewardUsd: rw.usd,
-          labels: ['Remotive', j.category || 'Remote'].filter(Boolean),
+          labels: ['Remotive', j.candidate_required_location || 'Remote'].filter(Boolean).slice(0, 3),
           createdAt: j.publication_date,
           body: plain
         };
@@ -1147,25 +993,26 @@
     }
 
     async function fetchJobicyItems(kw) {
-      const qs = new URLSearchParams({ count: '15' });
-      if (appState.category === 'writing') qs.set('industry', 'copywriting');
-      else if (kw) qs.set('tag', kw.split(/\s+/)[0]);
+      const qs = new URLSearchParams({ count: '20' });
+      if (kw) qs.set('tag', kw.split(/\s+/)[0]);
 
       const res = await fetch(`https://jobicy.com/api/v2/remote-jobs?${qs.toString()}`);
       if (!res.ok) throw new Error(`Jobicy ${res.status}`);
       const data = await res.json();
-      return (data.jobs || []).slice(0, 15).map(j => {
+      return (data.jobs || []).slice(0, 20).map(j => {
         const plain = (j.jobExcerpt || j.jobDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.jobTitle, plain, []);
+        const loc = Array.isArray(j.jobGeo) ? j.jobGeo.join(', ') : (j.jobGeo || 'Remote');
         return {
           id: `job-${j.id}`,
           source: 'Jobicy',
           title: j.jobTitle,
           org: j.companyName || 'Remote Team',
+          location: loc,
           url: j.url,
           rewardText: rw.text,
           rewardUsd: rw.usd,
-          labels: ['Jobicy', j.jobType || 'Remote'].filter(Boolean),
+          labels: ['Jobicy', loc].filter(Boolean).slice(0, 3),
           createdAt: j.pubDate,
           body: plain
         };
@@ -1182,7 +1029,7 @@
         const blob = `${j.title || ''} ${j.description || ''} ${(j.tags || []).join(' ')}`.toLowerCase();
         return q.split(/\s+/).some(term => blob.includes(term));
       });
-      return jobs.slice(0, 12).map((j, i) => {
+      return jobs.slice(0, 15).map((j, i) => {
         const plain = (j.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.title, plain, j.tags || []);
         return {
@@ -1190,6 +1037,7 @@
           source: 'Arbeitnow',
           title: j.title,
           org: j.company_name || 'Remote Employer',
+          location: j.location || (j.remote ? 'Remote' : ''),
           url: j.url,
           rewardText: rw.text,
           rewardUsd: rw.usd,
@@ -1205,8 +1053,8 @@
       if (!appState.listings.length) {
         grid.innerHTML = `
           <div class="col-span-full bg-obsidian-900 border border-obsidian-700 rounded-2xl p-8 text-center space-y-2">
-            <div class="text-sm font-bold text-white">No high-signal matches for this filter</div>
-            <p class="text-xs text-zinc-400">Try <strong>All Signal</strong> or click a Quick Scan chip above.</p>
+            <div class="text-sm font-bold text-white">No exact worldwide matches for that keyword</div>
+            <p class="text-xs text-zinc-400">Clear the search box and tap <strong>Rescan Now</strong> to see all matching gigs.</p>
           </div>
         `;
         return;
@@ -1224,11 +1072,11 @@
                   ${escapeHtml(gig.rewardText)}
                 </span>
               </div>
-              <span class="text-[11px] font-mono text-emerald-400">SIG ${escapeHtml(gig.signalScore || 80)} &bull; ${escapeHtml(formatRelative(gig.createdAt))}</span>
+              <span class="text-[11px] font-mono text-emerald-400">SIG ${escapeHtml(gig.signalScore || 85)} &bull; ${escapeHtml(formatRelative(gig.createdAt))}</span>
             </div>
 
             <div>
-              <div class="text-[11px] font-mono text-zinc-400 truncate">${escapeHtml(gig.org)}</div>
+              <div class="text-[11px] font-mono text-zinc-400 truncate">${escapeHtml(gig.org)}${gig.location ? ` &bull; ${escapeHtml(gig.location)}` : ''}</div>
               <h3 class="text-sm sm:text-base font-bold text-white leading-snug line-clamp-2 mt-0.5">${escapeHtml(gig.title)}</h3>
             </div>
 
@@ -1270,6 +1118,7 @@
         source: 'Custom Gig',
         title,
         org: document.getElementById('cust-org').value.trim() || 'Direct Client',
+        location: 'Worldwide',
         url: document.getElementById('cust-url').value.trim() || 'https://github.com',
         rewardText,
         rewardUsd: rw.usd || 100,
@@ -1480,7 +1329,7 @@ Reviewed target scope and edge cases. Below are prioritized findings and concret
       } else if (appState.engine === 'spec') {
         const specType = document.getElementById('eng-spec-type').value;
         const level = document.getElementById('eng-spec-level').value;
-        const isWritingGig = /writer|writing|copy|content|article|blog|seo/i.test(`${g.title} ${(g.labels || []).join(' ')}`);
+        const isWritingGig = /writer|writing|copy|content|article|blog|seo|editorial/i.test(`${g.title} ${(g.labels || []).join(' ')} ${specType}`);
 
         if (isWritingGig) {
           editor.value = `# ${g.title} — Draft & Editorial Brief
@@ -1491,7 +1340,7 @@ Reviewed target scope and edge cases. Below are prioritized findings and concret
 **Writer:** ${appState.profile.github}
 
 ## 1. Pitch / Application Note
-Hi ${g.org} team — I can deliver crisp, human-written, well-researched content tailored to your target audience with clean structure, zero fluff, and fast turnaround.
+Hi ${g.org} team — I can deliver crisp, human-written, well-researched content tailored to ${g.org}'s readers with clean structure, zero fluff, and fast turnaround.
 
 ## 2. Article Outline & Hook
 - **Hook:** Open with a clear, relatable real-world problem or practical takeaway in the first two sentences.
@@ -1499,12 +1348,12 @@ Hi ${g.org} team — I can deliver crisp, human-written, well-researched content
 - **Wrap-Up:** End with a clear summary and next step for the reader.
 
 ## 3. Sample Opening Paragraph
-${scopeSummary} — when readers open a guide or article, they want clarity right away: what works, why it matters, and how to put it into practice without wading through filler.
+Most readers do not want a wall of generic claims—they want to know what actually works in practice, what to avoid, and how to get clean results fast. Whether you are publishing guides, landing pages, or product updates, clear structure and direct value keep readers engaged from the first line.
 
 ## 4. Delivery Checklist
 - [ ] Word count & formatting match brief (e.g., Docs / Word / Markdown)
-- [ ] Proofread for grammar, flow, and factual accuracy
-- [ ] Ready for review & payout`;
+- [ ] Written cleanly in human voice with zero filler
+- [ ] Proofread for grammar, flow, and factual accuracy`;
         } else {
           editor.value = `# ${specType}
 **Title:** ${g.title}  
@@ -1594,7 +1443,7 @@ ${appState.profile.signoff}`;
     function logAndOpenSourcePayout() {
       copyDeliverableOutput();
       logGigToLedger('Submitted');
-      const targetUrl = appState.activeGig?.url || 'https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues';
+      const targetUrl = appState.activeGig?.url || 'https://remotive.com/remote-jobs/writing';
       window.open(targetUrl, '_blank', 'noopener,noreferrer');
     }
 
@@ -1662,7 +1511,7 @@ ${appState.profile.signoff}`;
         id: Date.now(),
         title,
         org: 'Manual Entry',
-        url: 'https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues',
+        url: 'https://remotive.com/remote-jobs/writing',
         amountUsd,
         status: statusInput.value,
         updatedAt: new Date().toLocaleDateString()
@@ -1712,12 +1561,12 @@ ${appState.profile.signoff}`;
 
     function exportLedgerBackup() {
       const dump = {
-        app: 'VENTURE_FORGE_v3.2',
+        app: 'VENTURE_FORGE_v3.6',
         exportedAt: new Date().toISOString(),
         profile: appState.profile,
         ledger: appState.ledger
       };
-      triggerDownload('venture_forge_v32_backup.json', JSON.stringify(dump, null, 2));
+      triggerDownload('venture_forge_v36_backup.json', JSON.stringify(dump, null, 2));
       showToast('Exported JSON backup!');
     }
 
@@ -1765,7 +1614,7 @@ ${appState.profile.signoff}`;
       document.getElementById('nav-ledger-badge').textContent = appState.ledger.length;
 
       document.getElementById('ldg-paid-main').textContent = `$${paidTotal.toFixed(2)}`;
-      const ngnPaid = paidTotal * (Number(appState.profile.ngnRate) || 1650);
+      const ngnPaid = paidTotal * (Number(appState.profile.ngnRate) || 1370);
       document.getElementById('ldg-paid-sub').textContent = `\u20A6${ngnPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })} (@ \u20A6${appState.profile.ngnRate}/$)`;
       document.getElementById('ldg-sub-main').textContent = `$${submittedTotal.toFixed(2)}`;
       document.getElementById('ldg-count-main').textContent = appState.ledger.length;
@@ -1830,4 +1679,4 @@ ${appState.profile.signoff}`;
     }
   </script>
 </body>
-  </html>
+</html>
