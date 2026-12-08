@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VENTURE FORGE // STUDIO v3.1 — Live Bounty & Execution Terminal</title>
+  <title>VENTURE FORGE // STUDIO v3.2 — Multi-Source Signal Bounty & Gig Terminal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,13 +31,11 @@
     };
   </script>
   <style>
-    /* Custom scrollbars for dark terminal ergonomics */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #07080A; }
     ::-webkit-scrollbar-thumb { background: #282E3D; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #10B981; }
 
-    /* Subtle obsidian grid backdrop */
     .bg-terminal-grid {
       background-image:
         linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
@@ -57,18 +55,18 @@
 </head>
 <body class="bg-obsidian-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col bg-terminal-grid selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Toast Message Box Stack (Never uses alert/confirm) -->
+  <!-- Toast Stack -->
   <div id="toast-stack" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: PAYOUT PROFILE (GitHub, Base/EVM Wallet, Email, USD->NGN)   -->
+  <!-- MODAL 1: PAYOUT PROFILE                                               -->
   <!-- ===================================================================== -->
   <div id="modal-profile" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
       <div class="px-5 py-4 bg-obsidian-950 border-b border-obsidian-700 flex items-center justify-between">
         <div>
           <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400">LOCAL BROWSER VAULT</span>
-          <h3 class="text-base font-extrabold text-white">Payout & Contributor Profile</h3>
+          <h3 class="text-base font-extrabold text-white">Payout &amp; Contributor Profile</h3>
         </div>
         <button onclick="closeModal('modal-profile')" aria-label="Close Payout Profile" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-zinc-400 hover:text-white transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -76,15 +74,15 @@
       </div>
       <div class="p-5 space-y-4 text-xs sm:text-sm">
         <p class="text-xs text-zinc-400 leading-relaxed">
-          Stored safely in your browser <code class="text-emerald-400 font-mono">localStorage</code>. Automatically injected into Engine 04 (PR &amp; Escrow Claim) and used for live USD/NGN conversions.
+          Stored safely in your browser <code class="text-emerald-400 font-mono">localStorage</code>. Injected into Engine 04 (PR &amp; Escrow Claim) and used for live USD/NGN conversions.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-mono text-zinc-400 mb-1">GitHub Handle</label>
-            <input id="prof-github" type="text" placeholder="@ventureforgestudio" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-white font-mono text-xs" />
+            <label class="block text-[11px] font-mono text-zinc-400 mb-1">GitHub / Creator Handle</label>
+            <input id="prof-github" type="text" placeholder="@agwufreemans24lu-cell" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-white font-mono text-xs" />
           </div>
           <div>
-            <label class="block text-[11px] font-mono text-zinc-400 mb-1">USD → NGN Rate (₦ per $1)</label>
+            <label class="block text-[11px] font-mono text-zinc-400 mb-1">USD &rarr; NGN Rate (&#8358; per $1)</label>
             <input id="prof-ngn-rate" type="number" step="1" min="1" placeholder="1650" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-emerald-300 font-mono text-xs" />
           </div>
         </div>
@@ -94,7 +92,7 @@
         </div>
         <div>
           <label class="block text-[11px] font-mono text-zinc-400 mb-1">Payout Email / Payment Handle</label>
-          <input id="prof-email" type="text" placeholder="payouts@ventureforgestudio.github.io" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-white font-mono text-xs" />
+          <input id="prof-email" type="text" placeholder="agwufreemans24lu@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-white font-mono text-xs" />
         </div>
         <div>
           <label class="block text-[11px] font-mono text-zinc-400 mb-1">Submission Sign-Off Note</label>
@@ -109,14 +107,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: CUSTOM GIG URL / DIRECT SPEC INTAKE                          -->
+  <!-- MODAL 2: CUSTOM GIG / DIRECT SPEC INTAKE                              -->
   <!-- ===================================================================== -->
   <div id="modal-custom-gig" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
       <div class="px-5 py-4 bg-obsidian-950 border-b border-obsidian-700 flex items-center justify-between">
         <div>
           <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">DIRECT SPEC INTAKE</span>
-          <h3 class="text-base font-extrabold text-white">Add Custom Gig or External Bounty URL</h3>
+          <h3 class="text-base font-extrabold text-white">Add Custom Gig, Copy Task, or Bounty URL</h3>
         </div>
         <button onclick="closeModal('modal-custom-gig')" aria-label="Close Custom Gig Modal" class="p-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 text-zinc-400 hover:text-white transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -125,25 +123,25 @@
       <div class="p-5 space-y-3 text-xs sm:text-sm">
         <div>
           <label class="block text-[11px] font-mono text-zinc-400 mb-1">Gig / Bounty Title *</label>
-          <input id="cust-title" type="text" placeholder="e.g. Build CSV invoice parser & webhook notifier" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400" />
+          <input id="cust-title" type="text" placeholder="e.g. SEO landing page copy & product descriptions" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-mono text-zinc-400 mb-1">Client / Repository</label>
-            <input id="cust-org" type="text" placeholder="e.g. org/automation-tool" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400" />
+            <label class="block text-[11px] font-mono text-zinc-400 mb-1">Client / Source</label>
+            <input id="cust-org" type="text" placeholder="e.g. Direct Client / Remote" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400" />
           </div>
           <div>
             <label class="block text-[11px] font-mono text-zinc-400 mb-1">Reward / Value ($ USD)</label>
-            <input id="cust-reward" type="text" placeholder="e.g. $200 Bounty" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-emerald-300 font-mono text-xs outline-none focus:border-emerald-400" />
+            <input id="cust-reward" type="text" placeholder="e.g. $150 Fixed" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-emerald-300 font-mono text-xs outline-none focus:border-emerald-400" />
           </div>
         </div>
         <div>
-          <label class="block text-[11px] font-mono text-zinc-400 mb-1">Official Source / Payout URL</label>
-          <input id="cust-url" type="url" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white font-mono text-xs outline-none focus:border-emerald-400" />
+          <label class="block text-[11px] font-mono text-zinc-400 mb-1">Official Source / Apply URL</label>
+          <input id="cust-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white font-mono text-xs outline-none focus:border-emerald-400" />
         </div>
         <div>
-          <label class="block text-[11px] font-mono text-zinc-400 mb-1">Requirements & Acceptance Criteria *</label>
-          <textarea id="cust-body" rows="5" placeholder="Paste the exact task scope, endpoints, or deliverables required..." class="w-full p-3.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400"></textarea>
+          <label class="block text-[11px] font-mono text-zinc-400 mb-1">Requirements &amp; Acceptance Criteria *</label>
+          <textarea id="cust-body" rows="5" placeholder="Paste the exact task scope, word count, deliverables, or acceptance criteria..." class="w-full p-3.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-white text-xs outline-none focus:border-emerald-400"></textarea>
         </div>
       </div>
       <div class="px-5 py-3.5 bg-obsidian-950 border-t border-obsidian-700 flex items-center justify-end gap-2">
@@ -154,11 +152,10 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TOP HEADER BAR & PRIMARY NAVIGATION                                   -->
+  <!-- TOP HEADER BAR                                                        -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-obsidian-700/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Identity -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 shrink-0">
           <svg class="w-5 h-5 text-obsidian-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -170,14 +167,13 @@
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">VENTURE FORGE <span class="text-emerald-400 font-mono text-xs">// STUDIO</span></h1>
             <span class="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 beacon-dot"></span>
-              v3.1 LIVE
+              v3.2 MULTI-SOURCE
             </span>
           </div>
-          <p class="text-[11px] text-zinc-400 font-mono truncate max-w-[240px] sm:max-w-none">ventureforgestudio.github.io • Signal-First Execution</p>
+          <p class="text-[11px] text-zinc-400 font-mono truncate max-w-[260px] sm:max-w-none">GitHub + Remotive + Jobicy + Arbeitnow &bull; Noise &amp; Heavy-Spec Filtered</p>
         </div>
       </div>
 
-      <!-- Dual-Currency Counters & Payout Profile Button -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="toggleDisplayCurrency()" title="Click to toggle USD / NGN display" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-obsidian-900 hover:bg-obsidian-850 border border-obsidian-700 transition active:scale-95">
           <div class="text-left">
@@ -225,33 +221,34 @@
   </header>
 
   <!-- ===================================================================== -->
-  <!-- MAIN CONTENT WORKSPACE                                                -->
+  <!-- MAIN WORKSPACE                                                        -->
   <!-- ===================================================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- =================================================================== -->
-    <!-- VIEW 1: 1. BOUNTY RADAR (SIGNAL-FIRST SCANNER)                     -->
-    <!-- =================================================================== -->
+    <!-- VIEW 1: 1. BOUNTY RADAR -->
     <section id="view-radar" class="workspace-view space-y-5">
       <div class="bg-obsidian-900/95 border border-obsidian-700 rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono uppercase tracking-wider mb-1.5">
-              <span>SIGNAL-FIRST BOUNTY &amp; CONTRACT RADAR // NOISE FILTERED</span>
+              <span>ALL-SOURCE SIGNAL ENGINE // BOT-MIRROR &amp; HEAVY-SPEC BLOCKED</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">High-Signal Bounties &amp; Paid Contracts</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">High-Signal Bounties, Writing Gigs &amp; Remote Contracts</h2>
             <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-              Automatically filters out low-signal spam and unlisted-token noise so you focus on buildable scripts, web/API tasks, security audits, and remote contracts.
+              Scans <strong>GitHub, Remotive, Jobicy, and Arbeitnow</strong> together while automatically dropping <code class="text-rose-300 font-mono">bounty-bot</code> mirrors, <code class="text-rose-300 font-mono">$0</code> posts, AI-agent traps, and heavy HIP/benchmark specs.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <div class="flex items-center bg-obsidian-950 p-1 rounded-xl border border-obsidian-700">
-              <button id="src-btn-github" onclick="switchSource('github')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition">
-                GitHub Bounties
+              <button id="src-btn-all" onclick="switchSource('all')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition">
+                All Sources
               </button>
-              <button id="src-btn-remotive" onclick="switchSource('remotive')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition">
-                Remote Contracts
+              <button id="src-btn-github" onclick="switchSource('github')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition">
+                GitHub
+              </button>
+              <button id="src-btn-remote" onclick="switchSource('remote')" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition">
+                Remote Boards
               </button>
             </div>
             <button onclick="openModal('modal-custom-gig')" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-amber-300 transition">
@@ -260,34 +257,34 @@
           </div>
         </div>
 
-        <!-- Preset Quick-Scan Chips -->
+        <!-- Quick Scan Presets -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
           <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 shrink-0 mr-1">Quick Scans:</span>
-          <button onclick="applyPreset('Python Scripts', 'github', 'python', 'python script api cli')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
-            Python Scripts
+          <button onclick="applyPreset('Copywriting & Content', 'remote', 'writing', 'copywriter content writer seo')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
+            Copywriting &amp; Content
           </button>
-          <button onclick="applyPreset('Web & APIs', 'github', 'frontend', 'api webhook dashboard react')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
+          <button onclick="applyPreset('Python & Scripts', 'all', 'python', 'python script api cli')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
+            Python &amp; Scripts
+          </button>
+          <button onclick="applyPreset('Web & APIs', 'all', 'frontend', 'api webhook frontend react')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-emerald-300 transition">
             Web &amp; APIs
           </button>
-          <button onclick="applyPreset('Security & Audits', 'github', 'security', 'security audit fix vulnerability')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-amber-300 transition">
-            Security &amp; Audits
-          </button>
-          <button onclick="applyPreset('Remote Gigs', 'remotive', 'all', 'engineer developer')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-zinc-200 transition">
-            Remote Gigs
+          <button onclick="applyPreset('Docs & Fixes', 'github', 'docs', 'documentation fix bug')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-amber-300 transition">
+            Docs &amp; Fixes
           </button>
         </div>
 
         <!-- Category Pills -->
         <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button onclick="selectCategory('all')" data-cat="all" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">All Live</button>
+          <button onclick="selectCategory('all')" data-cat="all" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">All Signal</button>
+          <button onclick="selectCategory('writing')" data-cat="writing" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Copy &amp; Content</button>
           <button onclick="selectCategory('python')" data-cat="python" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Python &amp; Scripts</button>
-          <button onclick="selectCategory('frontend')" data-cat="frontend" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Web &amp; Frontend</button>
+          <button onclick="selectCategory('frontend')" data-cat="frontend" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Web &amp; APIs</button>
           <button onclick="selectCategory('security')" data-cat="security" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Security &amp; Audits</button>
-          <button onclick="selectCategory('web3')" data-cat="web3" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Web3 / Smart Contracts</button>
-          <button onclick="selectCategory('docs')" data-cat="docs" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Docs &amp; Architecture</button>
+          <button onclick="selectCategory('docs')" data-cat="docs" class="cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white">Docs &amp; Fixes</button>
         </div>
 
-        <!-- Search, Label/Source Filter, Sort & Scan Trigger -->
+        <!-- Search, Tag Mode, Sort, Scan Button -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <div class="sm:col-span-5 relative">
             <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -296,7 +293,7 @@
             <input
               id="radar-keyword"
               type="text"
-              placeholder="Search keyword (e.g., python, api, audit, automation)..."
+              placeholder="Search what you want (e.g., copywriter, python, api, fix)..."
               onkeydown="if(event.key==='Enter') runScanner()"
               class="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-white placeholder-zinc-500"
             />
@@ -304,15 +301,16 @@
 
           <div class="sm:col-span-3">
             <select id="radar-label" onchange="runScanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-zinc-200">
-              <option value="bounty">Tag: bounty (Open)</option>
-              <option value="reward">Tag: reward (Open)</option>
-              <option value="grant">Tag: grant (Open)</option>
-              <option value="paid">Filter: paid task</option>
+              <option value="bounty">Signal + Bounty / Paid</option>
+              <option value="reward">Tag: reward / paid</option>
+              <option value="grant">Tag: grant / contract</option>
+              <option value="help">Help Wanted / Open Gigs</option>
             </select>
           </div>
 
           <div class="sm:col-span-2">
             <select id="radar-sort" onchange="runScanner()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 focus:border-emerald-400 outline-none text-xs sm:text-sm text-zinc-200">
+              <option value="signal">Highest Signal</option>
               <option value="created">Newest First</option>
               <option value="updated">Most Active</option>
             </select>
@@ -323,7 +321,7 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
               </svg>
-              <span>Scan Live</span>
+              <span>Scan All</span>
             </button>
           </div>
         </div>
@@ -332,34 +330,31 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-obsidian-800 text-[11px] font-mono">
           <div class="flex items-center gap-2">
             <span id="radar-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="radar-status" class="text-zinc-300">Ready to scan high-signal opportunities...</span>
+            <span id="radar-status" class="text-zinc-300">Ready to scan multi-source opportunities...</span>
           </div>
           <span id="radar-count" class="text-zinc-400">0 signal matches</span>
         </div>
       </div>
 
-      <!-- Opportunities Cards Grid -->
+      <!-- Cards Grid -->
       <div id="radar-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 2: 2. EXECUTION STUDIO (4 ENGINES + QA CHECKLIST)              -->
-    <!-- =================================================================== -->
+    <!-- VIEW 2: 2. EXECUTION STUDIO -->
     <section id="view-studio" class="workspace-view hidden space-y-5">
-      <!-- Active Gig Banner -->
       <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span id="st-badge-source" class="px-2 py-0.5 rounded text-[10px] font-mono uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">STUDIO</span>
             <span id="st-badge-reward" class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">Bounty</span>
-            <span id="st-badge-meta" class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-950 text-zinc-400 border border-obsidian-700">Signal Verified</span>
+            <span id="st-badge-meta" class="px-2 py-0.5 rounded text-[10px] font-mono bg-obsidian-950 text-zinc-400 border border-obsidian-700">Signal Score</span>
           </div>
           <h2 id="st-title" class="text-base sm:text-xl font-extrabold text-white truncate">Active Deliverable Workspace</h2>
           <p id="st-sub" class="text-xs font-mono text-zinc-400 truncate">Select any opportunity from 1. Bounty Radar or write directly below.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a id="st-ext-link" href="https://github.com/search?q=label%3Abounty+state%3Aopen&type=issues" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-zinc-200 transition flex items-center gap-1.5">
+          <a id="st-ext-link" href="https://github.com/search?q=label%3Abounty+state%3Aopen+-repo%3Aalfrexo95%2Fbounty-bot&type=issues" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-obsidian-850 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-semibold text-zinc-200 transition flex items-center gap-1.5">
             <span>Source Page</span>
             <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
           </a>
@@ -372,11 +367,8 @@
         </div>
       </div>
 
-      <!-- Main Studio Grid: Left = QA Checklist & Spec | Right = 4 Deliverable Engines -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Left Column (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
-          <!-- 4-Item QA Readiness Checklist -->
           <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <span class="text-xs font-mono uppercase tracking-wider text-zinc-300">QA Readiness Checklist</span>
@@ -405,7 +397,6 @@
             </div>
           </div>
 
-          <!-- Task Specification Box -->
           <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl flex flex-col overflow-hidden max-h-[520px]">
             <div class="px-4 py-3 bg-obsidian-950 border-b border-obsidian-700 flex items-center justify-between">
               <span class="text-xs font-mono uppercase tracking-wider text-zinc-300">Opportunity Specification</span>
@@ -413,8 +404,8 @@
             </div>
             <div class="p-4 overflow-y-auto space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
               <div class="p-3 rounded-xl bg-obsidian-950 border border-obsidian-800 space-y-1 font-mono text-xs">
-                <div><span class="text-zinc-500">Source / Repo:</span> <span id="st-spec-org" class="text-zinc-200">—</span></div>
-                <div><span class="text-zinc-500">Published:</span> <span id="st-spec-age" class="text-zinc-200">—</span></div>
+                <div><span class="text-zinc-500">Source / Repo:</span> <span id="st-spec-org" class="text-zinc-200">&mdash;</span></div>
+                <div><span class="text-zinc-500">Published:</span> <span id="st-spec-age" class="text-zinc-200">&mdash;</span></div>
               </div>
               <div id="st-spec-body" class="whitespace-pre-wrap text-zinc-200 bg-obsidian-950/60 p-3.5 rounded-xl border border-obsidian-800 text-xs sm:text-sm leading-relaxed">
                 Pick a live card from 1. Bounty Radar to load its specification here.
@@ -423,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Right Column (7 cols): 4 Deliverable Generator Tabs -->
         <div class="lg:col-span-7 bg-obsidian-900 border border-obsidian-700 rounded-2xl flex flex-col overflow-hidden">
           <div class="p-3 bg-obsidian-950 border-b border-obsidian-700 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -443,7 +433,6 @@
             <span id="st-line-meta" class="text-[11px] font-mono text-zinc-400 px-2">0 lines</span>
           </div>
 
-          <!-- Engine 01 Controls -->
           <div id="eng-ctrl-code" class="eng-ctrl p-3.5 bg-obsidian-900 border-b border-obsidian-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Language</label>
@@ -469,14 +458,13 @@
             </div>
           </div>
 
-          <!-- Engine 02 Controls -->
           <div id="eng-ctrl-audit" class="eng-ctrl hidden p-3.5 bg-obsidian-900 border-b border-obsidian-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Audit Domain</label>
               <select id="eng-audit-domain" onchange="buildDeliverableText()" class="w-full px-3 py-2 rounded-lg bg-obsidian-950 border border-obsidian-700 text-xs text-white">
                 <option value="Web & API Security">Web &amp; API Security</option>
                 <option value="Smart Contract Logic">Smart Contract Logic</option>
-                <option value="Performance & Bottlenecks">Performance &amp; Reliability</option>
+                <option value="Performance & Reliability">Performance &amp; Reliability</option>
               </select>
             </div>
             <div>
@@ -494,7 +482,6 @@
             </div>
           </div>
 
-          <!-- Engine 03 Controls -->
           <div id="eng-ctrl-spec" class="eng-ctrl hidden p-3.5 bg-obsidian-900 border-b border-obsidian-800 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-[10px] font-mono uppercase text-zinc-400 mb-1">Spec Type</label>
@@ -517,7 +504,6 @@
             </div>
           </div>
 
-          <!-- Engine 04 Controls -->
           <div id="eng-ctrl-claim" class="eng-ctrl hidden p-3.5 bg-obsidian-900 border-b border-obsidian-800 flex flex-wrap items-center justify-between gap-3">
             <div class="text-xs text-zinc-300">
               Auto-populates your saved <span class="text-emerald-400 font-mono">GitHub Handle</span>, <span class="text-emerald-400 font-mono">Base/EVM Wallet</span>, and <span class="text-emerald-400 font-mono">Payout Email</span>.
@@ -527,7 +513,6 @@
             </button>
           </div>
 
-          <!-- Editable Deliverable Editor -->
           <div class="flex-1 flex flex-col bg-obsidian-950">
             <textarea
               id="studio-output-editor"
@@ -538,7 +523,6 @@
             ></textarea>
           </div>
 
-          <!-- Output Action Bar -->
           <div class="p-3.5 bg-obsidian-900 border-t border-obsidian-700 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <button onclick="copyDeliverableOutput()" class="px-3.5 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-700 text-xs font-bold text-emerald-400 transition active:scale-95">
@@ -556,15 +540,13 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- VIEW 3: 3. PAYOUT LEDGER & JSON BACKUP                              -->
-    <!-- =================================================================== -->
+    <!-- VIEW 3: 3. PAYOUT LEDGER -->
     <section id="view-ledger" class="workspace-view hidden space-y-5">
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
           <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Paid Earnings</div>
           <div id="ldg-paid-main" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 font-mono mt-1">$0.00</div>
-          <div id="ldg-paid-sub" class="text-xs font-mono text-zinc-500 mt-1">₦0 NGN</div>
+          <div id="ldg-paid-sub" class="text-xs font-mono text-zinc-500 mt-1">&#8358;0 NGN</div>
         </div>
         <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
           <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">Submitted Pipeline</div>
@@ -578,7 +560,6 @@
         </div>
       </div>
 
-      <!-- Add Manual Payout Entry & Backup Controls -->
       <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-zinc-200">Add or Update Payout Entry</h3>
@@ -594,7 +575,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-          <input id="ldg-new-title" type="text" placeholder="Bounty or deliverable title..." class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-xs sm:text-sm text-white outline-none focus:border-emerald-400" />
+          <input id="ldg-new-title" type="text" placeholder="Bounty, gig, or deliverable title..." class="sm:col-span-5 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-xs sm:text-sm text-white outline-none focus:border-emerald-400" />
           <input id="ldg-new-usd" type="number" step="0.01" placeholder="Value ($ USD)" class="sm:col-span-3 px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-xs sm:text-sm font-mono text-emerald-300 outline-none focus:border-emerald-400" />
           <select id="ldg-new-status" class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-obsidian-950 border border-obsidian-700 text-xs sm:text-sm text-zinc-200 outline-none">
             <option value="In Progress">In Progress</option>
@@ -607,7 +588,6 @@
         </div>
       </div>
 
-      <!-- Status Filter Pills -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
         <button onclick="setLedgerStatusFilter('All')" data-sfilter="All" class="sfilter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">All</button>
         <button onclick="setLedgerStatusFilter('In Progress')" data-sfilter="In Progress" class="sfilter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian-900 text-zinc-400 border border-obsidian-700 hover:text-white">In Progress</button>
@@ -615,80 +595,76 @@
         <button onclick="setLedgerStatusFilter('Paid')" data-sfilter="Paid" class="sfilter-btn shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-obsidian-900 text-zinc-400 border border-obsidian-700 hover:text-white">Paid</button>
       </div>
 
-      <!-- Ledger Items -->
       <div id="ledger-rows" class="space-y-3"></div>
     </section>
 
   </main>
 
   <script>
-    // =========================================================================
-    // CONSTANTS & APPLICATION STATE
-    // =========================================================================
-    const KEY_LEDGER = 'vf_v31_ledger_store';
-    const KEY_PROFILE = 'vf_v31_profile_store';
+    const KEY_LEDGER = 'vf_v32_ledger_store';
+    const KEY_PROFILE = 'vf_v32_profile_store';
 
     const FALLBACK_SIGNAL_GIGS = [
       {
         id: 'sig-1',
-        source: 'Signal Contract',
+        source: 'Signal Gigs',
+        title: 'SEO Product Descriptions & Landing Page Copy Kit',
+        org: 'ventureforgestudio / content-ops',
+        url: 'https://remotive.com/remote-jobs/writing',
+        rewardText: '$140 Fixed',
+        rewardUsd: 140,
+        signalScore: 92,
+        labels: ['copywriting', 'seo', 'content'],
+        createdAt: new Date().toISOString(),
+        body: 'Write clear, conversion-focused product descriptions and landing page sections with natural search intent, scannable formatting, and zero AI filler.'
+      },
+      {
+        id: 'sig-2',
+        source: 'Signal Gigs',
         title: 'Python Webhook Verifier & Retry Queue Worker',
         org: 'ventureforgestudio / automation-kits',
-        url: 'https://github.com/search?q=python+webhook+label%3Abounty+state%3Aopen&type=issues',
+        url: 'https://github.com/search?q=python+webhook+label%3Abounty+state%3Aopen+-repo%3Aalfrexo95%2Fbounty-bot&type=issues',
         rewardText: '$120 Bounty',
         rewardUsd: 120,
-        labels: ['python', 'webhook', 'signal'],
+        signalScore: 88,
+        labels: ['python', 'webhook', 'script'],
         createdAt: new Date().toISOString(),
         body: 'Build a clean Python module that validates HMAC signatures on incoming JSON webhooks, retries transient HTTP failures with exponential backoff, and logs structured results.'
       },
       {
-        id: 'sig-2',
-        source: 'Signal Contract',
+        id: 'sig-3',
+        source: 'Signal Gigs',
         title: 'REST API Endpoint Latency & Uptime Auditor Script',
         org: 'ventureforgestudio / ops-tools',
-        url: 'https://github.com/search?q=api+audit+label%3Abounty+state%3Aopen&type=issues',
+        url: 'https://github.com/search?q=api+audit+label%3Abounty+state%3Aopen+-repo%3Aalfrexo95%2Fbounty-bot&type=issues',
         rewardText: '$150 Bounty',
         rewardUsd: 150,
-        labels: ['api', 'audit', 'monitoring'],
+        signalScore: 85,
+        labels: ['api', 'audit', 'cli'],
         createdAt: new Date().toISOString(),
-        body: 'Create a lightweight script that checks a list of HTTP/HTTPS endpoints, measures response time and status codes, flags anomalies, and outputs a clean JSON/Markdown summary.'
-      },
-      {
-        id: 'sig-3',
-        source: 'Signal Contract',
-        title: 'Input Sanitization & Auth Guard Security Review',
-        org: 'ventureforgestudio / security-checks',
-        url: 'https://github.com/search?q=security+audit+label%3Abounty+state%3Aopen&type=issues',
-        rewardText: '$200 Audit',
-        rewardUsd: 200,
-        labels: ['security', 'audit', 'hardening'],
-        createdAt: new Date().toISOString(),
-        body: 'Review request validation, rate-limiting boundaries, and error responses for potential injection or authorization bypass issues, and provide concrete fix patches.'
+        body: 'Create a lightweight script that checks HTTP/HTTPS endpoints, measures response time and status codes, flags anomalies, and outputs a clean JSON/Markdown report.'
       }
     ];
 
     const appState = {
       tab: 'radar',
-      source: 'github',       // 'github' | 'remotive'
+      source: 'all',        // 'all' | 'github' | 'remote'
       category: 'all',
-      engine: 'code',         // 'code' | 'audit' | 'spec' | 'claim'
-      currency: 'USD',        // 'USD' | 'NGN'
+      engine: 'code',
+      currency: 'USD',
       ledgerFilter: 'All',
       listings: [],
       activeGig: null,
       ledger: [],
       profile: {
-        github: '@ventureforgestudio',
+        github: '@agwufreemans24lu-cell',
         ngnRate: 1650,
         wallet: '',
-        email: '',
+        email: 'agwufreemans24lu@gmail.com',
         signoff: 'Delivered and verified cleanly. Ready for review and payout release.'
       }
     };
 
-    // =========================================================================
-    // INITIALIZATION
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       try {
         loadSavedProfile();
@@ -702,9 +678,6 @@
       }
     });
 
-    // =========================================================================
-    // NAVIGATION, MODALS & TOASTS
-    // =========================================================================
     function switchTab(tabName) {
       appState.tab = tabName;
       document.querySelectorAll('.workspace-view').forEach(v => v.classList.add('hidden'));
@@ -785,7 +758,9 @@
 
     function formatRelative(iso) {
       if (!iso) return 'Recently';
-      const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      const ts = new Date(iso).getTime();
+      if (Number.isNaN(ts)) return 'Recently';
+      const diff = Math.max(0, Math.floor((Date.now() - ts) / 1000));
       if (diff < 3600) return `${Math.max(1, Math.floor(diff / 60))}m ago`;
       if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
       const days = Math.floor(diff / 86400);
@@ -793,55 +768,99 @@
     }
 
     function extractReward(title, body, labels) {
-      const text = `${title} ${labels.join(' ')} ${(body || '').slice(0, 450)}`;
+      const text = `${title} ${(labels || []).join(' ')} ${(body || '').slice(0, 450)}`;
       const dollar = text.match(/\$\s?(\d{2,5}(?:,\d{3})?)/);
       if (dollar) {
-        return { text: `$${dollar[1]} Bounty`, usd: parseFloat(dollar[1].replace(/,/g, '')) || 0 };
+        return { text: `$${dollar[1]}`, usd: parseFloat(dollar[1].replace(/,/g, '')) || 0 };
       }
       const token = text.match(/(\d{2,5})\s?(?:USDC|USDT|USD)/i);
       if (token) {
         return { text: `${token[1]} USDC`, usd: parseFloat(token[1]) || 0 };
       }
-      return { text: 'Paid Task', usd: 0 };
+      return { text: 'Paid / Open', usd: 0 };
     }
 
     // =========================================================================
-    // SIGNAL-FIRST NOISE FILTER (Filters low-signal/spammy/unlisted noise)
+    // SIGNAL SCORING & STRICT NOISE FILTER
     // =========================================================================
-    function isHighSignalListing(item) {
-      const combined = `${item.title} ${item.org} ${item.body} ${(item.labels || []).join(' ')}`.toLowerCase();
+    function scoreAndFilterListing(item) {
+      const combined = `${item.title || ''} ${item.org || ''} ${item.body || ''} ${(item.labels || []).join(' ')}`.toLowerCase();
+      const titleAndBody = `${item.title || ''} ${item.body || ''}`.toLowerCase();
 
-      // Filter out known low-signal/unlisted-token/spammy patterns
-      const noisePatterns = [
-        /\b\d+\s*jnz\b/i,
-        /janzeer/i,
-        /airdrop\s*farm/i,
-        /follow\s*on\s*(tiktok|instagram|x\.com|twitter)/i,
-        /retweet\s+to\s+win/i,
-        /dm\s+me\s+on\s+(telegram|discord|whatsapp)/i,
-        /free\s+nitro/i,
-        /test\s+issue\s+only/i
+      // 1. Block bot-mirrors, contradictory AI traps, $0 rewards & noise
+      const hardBlockPhrases = [
+        'bounty-bot',
+        'bounty encontrado en web3',
+        'monto: ver enlace',
+        'proposed verified solution',
+        'we do not accept human-written solutions',
+        'this task is created by an ai agent',
+        'an ai agent for every human-looking bounty',
+        'monto: $0',
+        'reward: $0',
+        'bounty reward: $0',
+        'janzeer',
+        'follow on tiktok',
+        'retweet to win'
       ];
-      if (noisePatterns.some(rx => rx.test(combined))) {
-        return false;
+      if (hardBlockPhrases.some(p => combined.includes(p))) {
+        return null;
       }
 
-      // Require substantive description & actionable scope
-      const cleanBody = (item.body || '').trim();
-      if (cleanBody.length < 35) return false;
+      if (/(?<!\d)\$0(?:\.00)?(?!\d)/.test(titleAndBody) && !/\$[1-9]/.test(titleAndBody)) {
+        return null;
+      }
 
-      return true;
+      if ((item.body || '').trim().length < 30) {
+        return null;
+      }
+
+      // 2. Score practical, actionable signal
+      let score = 50;
+
+      // Penalize massive academic/research/HIP/conformance specs
+      const heavyTerms = [
+        'hip-0511', 'hip-1145', 'hip-1334', 'hip-1105', 'hip-1403', 'hip-0007',
+        'world-model', 'continual-learning', 'active inference', 'epistemic planning',
+        'conformance harness', 'tco benchmark', 'ternary compression'
+      ];
+      const heavyHits = heavyTerms.filter(t => combined.includes(t)).length;
+      if (heavyHits > 0) {
+        score -= heavyHits * 25;
+      }
+
+      // Reward clear practical keywords (writing, copy, python, api, docs, fix, remote)
+      const actionableTerms = [
+        'copywriter', 'content', 'writer', 'writing', 'seo', 'copy',
+        'python', 'script', 'api', 'webhook', 'cli', 'docs', 'documentation',
+        'fix', 'bug', 'frontend', 'react', 'remote', 'contract', 'freelance'
+      ];
+      const hits = actionableTerms.filter(t => combined.includes(t)).length;
+      score += Math.min(30, hits * 5);
+
+      // Reward explicit dollar/USDC figure
+      if ((item.rewardUsd || 0) > 0) {
+        score += 12;
+      }
+
+      // Reward low competition on GitHub issues
+      if (typeof item.comments === 'number') {
+        if (item.comments <= 2) score += 10;
+        else if (item.comments > 8) score -= 12;
+      }
+
+      if (score < 40) return null;
+
+      return { ...item, signalScore: Math.min(99, Math.max(40, score)) };
     }
 
     // =========================================================================
-    // PAYOUT PROFILE & DUAL CURRENCY
+    // PAYOUT PROFILE & CURRENCY
     // =========================================================================
     function loadSavedProfile() {
       try {
         const raw = localStorage.getItem(KEY_PROFILE);
-        if (raw) {
-          appState.profile = { ...appState.profile, ...JSON.parse(raw) };
-        }
+        if (raw) appState.profile = { ...appState.profile, ...JSON.parse(raw) };
       } catch (e) {}
 
       document.getElementById('prof-github').value = appState.profile.github || '';
@@ -854,7 +873,7 @@
 
     function savePayoutProfile() {
       appState.profile = {
-        github: document.getElementById('prof-github').value.trim() || '@ventureforgestudio',
+        github: document.getElementById('prof-github').value.trim() || '@agwufreemans24lu-cell',
         ngnRate: Math.max(1, parseFloat(document.getElementById('prof-ngn-rate').value) || 1650),
         wallet: document.getElementById('prof-wallet').value.trim(),
         email: document.getElementById('prof-email').value.trim(),
@@ -894,25 +913,33 @@
       const n = Number(usdVal) || 0;
       if (appState.currency === 'NGN') {
         const ngn = n * (Number(appState.profile.ngnRate) || 1650);
-        return `₦${ngn.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+        return `\u20A6${ngn.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
       }
       return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
     // =========================================================================
-    // VIEW 1: 1. BOUNTY RADAR SCANNER
+    // RADAR MULTI-SOURCE SCANNER
     // =========================================================================
+    function syncSourceButtons() {
+      const map = {
+        all: document.getElementById('src-btn-all'),
+        github: document.getElementById('src-btn-github'),
+        remote: document.getElementById('src-btn-remote')
+      };
+      Object.entries(map).forEach(([k, el]) => {
+        if (!el) return;
+        if (k === appState.source) {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition';
+        } else {
+          el.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition';
+        }
+      });
+    }
+
     function switchSource(src) {
       appState.source = src;
-      const gh = document.getElementById('src-btn-github');
-      const rem = document.getElementById('src-btn-remotive');
-      if (src === 'github') {
-        gh.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition';
-        rem.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition';
-      } else {
-        rem.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition';
-        gh.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition';
-      }
+      syncSourceButtons();
       runScanner();
     }
 
@@ -932,17 +959,7 @@
       appState.source = source;
       appState.category = category;
       document.getElementById('radar-keyword').value = kw;
-
-      const gh = document.getElementById('src-btn-github');
-      const rem = document.getElementById('src-btn-remotive');
-      if (source === 'github') {
-        gh.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition';
-        rem.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition';
-      } else {
-        rem.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500 text-obsidian-950 transition';
-        gh.className = 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold text-zinc-400 hover:text-white transition';
-      }
-
+      syncSourceButtons();
       document.querySelectorAll('.cat-btn').forEach(btn => {
         if (btn.dataset.cat === category) {
           btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
@@ -950,8 +967,7 @@
           btn.className = 'cat-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-obsidian-950 text-zinc-400 border border-obsidian-700 hover:text-white';
         }
       });
-
-      showToast(`Preset loaded: ${label}`);
+      showToast(`Preset: ${label}`);
       runScanner();
     }
 
@@ -965,7 +981,7 @@
       const grid = document.getElementById('radar-cards');
 
       dot.className = 'w-2 h-2 rounded-full bg-amber-400 beacon-dot';
-      status.textContent = `Scanning ${appState.source === 'github' ? 'GitHub Bounties' : 'Remote Contracts'} with signal filter...`;
+      status.textContent = 'Scanning multiple live feeds with signal filter...';
 
       grid.innerHTML = Array.from({ length: 6 }).map(() => `
         <div class="bg-obsidian-900 border border-obsidian-800 rounded-2xl p-5 space-y-3 animate-pulse">
@@ -976,112 +992,181 @@
         </div>
       `).join('');
 
-      try {
-        let rawList = [];
-        if (appState.source === 'github') {
-          rawList = await fetchGitHubSignalItems(kw, tagMode, sort);
-        } else {
-          rawList = await fetchRemotiveSignalItems(kw);
-        }
-
-        const filtered = rawList.filter(isHighSignalListing);
-        appState.listings = filtered.length ? filtered : FALLBACK_SIGNAL_GIGS;
-
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        status.textContent = filtered.length
-          ? `LIVE SIGNAL FEED (${appState.source.toUpperCase()}) • ${new Date().toLocaleTimeString()}`
-          : `SIGNAL FALLBACK ACTIVE • Showing curated high-signal tasks`;
-        count.textContent = `${appState.listings.length} signal matches`;
-        renderRadarCards();
-      } catch (err) {
-        // Fallback to secondary API or clean client-side signal gigs
-        try {
-          const altList = await fetchRemotiveSignalItems(kw);
-          const filteredAlt = altList.filter(isHighSignalListing);
-          appState.listings = filteredAlt.length ? filteredAlt : FALLBACK_SIGNAL_GIGS;
-          dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-          status.textContent = `FALLBACK CONTRACT FEED ACTIVE • ${appState.listings.length} opportunities`;
-          count.textContent = `${appState.listings.length} signal matches`;
-          renderRadarCards();
-        } catch (err2) {
-          appState.listings = FALLBACK_SIGNAL_GIGS;
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          status.textContent = 'Offline / rate-limited — loaded verified local signal tasks';
-          count.textContent = `${appState.listings.length} signal matches`;
-          renderRadarCards();
-        }
+      const tasks = [];
+      if (appState.source === 'all' || appState.source === 'github') {
+        tasks.push(fetchGitHubItems(kw, tagMode, sort));
       }
+      if (appState.source === 'all' || appState.source === 'remote') {
+        tasks.push(fetchRemotiveItems(kw));
+        tasks.push(fetchJobicyItems(kw));
+        tasks.push(fetchArbeitnowItems(kw));
+      }
+
+      const settled = await Promise.allSettled(tasks);
+      let combinedRaw = [];
+      let liveFeedsOk = 0;
+      settled.forEach(res => {
+        if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+          liveFeedsOk += 1;
+          combinedRaw = combinedRaw.concat(res.value);
+        }
+      });
+
+      // Deduplicate by URL
+      const seen = new Set();
+      const uniqueRaw = combinedRaw.filter(item => {
+        if (!item.url || seen.has(item.url)) return false;
+        seen.add(item.url);
+        return true;
+      });
+
+      const scored = uniqueRaw
+        .map(scoreAndFilterListing)
+        .filter(Boolean);
+
+      if (sort === 'created') {
+        scored.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      } else {
+        scored.sort((a, b) => (b.signalScore || 0) - (a.signalScore || 0));
+      }
+
+      appState.listings = scored.length ? scored.slice(0, 24) : FALLBACK_SIGNAL_GIGS;
+
+      dot.className = liveFeedsOk > 0 ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
+      status.textContent = scored.length
+        ? `MULTI-SOURCE SIGNAL (${liveFeedsOk} feeds active) • ${new Date().toLocaleTimeString()}`
+        : `SIGNAL CURATED SET • Showing high-signal tasks`;
+      count.textContent = `${appState.listings.length} signal matches`;
+      renderRadarCards();
     }
 
-    async function fetchGitHubSignalItems(kw, tagMode, sort) {
+    async function fetchGitHubItems(kw, tagMode, sort) {
       const catMap = {
         all: '',
-        python: 'python',
-        frontend: 'react OR typescript OR nextjs OR api',
-        security: 'security OR audit OR vulnerability',
-        web3: 'solidity OR smart contract OR evm',
-        docs: 'documentation OR guide OR architecture'
+        writing: 'copywriting OR content OR docs',
+        python: 'python script OR cli',
+        frontend: 'api OR webhook OR react',
+        security: 'security OR audit OR fix',
+        docs: 'documentation OR readme OR fix'
       };
-      const tagPart = tagMode === 'paid' ? '"paid" bounty' : `label:${tagMode}`;
-      const query = `is:issue is:open ${tagPart} ${kw} ${catMap[appState.category] || ''}`.trim();
-      const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=${encodeURIComponent(sort)}&order=desc&per_page=18`;
+      const labelFilter = tagMode === 'reward'
+        ? 'label:reward'
+        : tagMode === 'grant'
+        ? 'label:grant'
+        : tagMode === 'help'
+        ? 'label:"help wanted"'
+        : 'label:bounty';
+      const ghSort = sort === 'updated' ? 'updated' : 'created';
+      const query = `is:issue is:open ${labelFilter} -repo:alfrexo95/bounty-bot ${kw} ${catMap[appState.category] || ''}`.trim();
+      const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&sort=${ghSort}&order=desc&per_page=15`;
 
       const res = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json' } });
       if (!res.ok) throw new Error(`GitHub ${res.status}`);
       const data = await res.json();
-      const items = Array.isArray(data.items) ? data.items : [];
-
-      return items.map(it => {
+      return (data.items || []).map(it => {
         const repo = (it.repository_url || '').replace('https://api.github.com/repos/', '');
         const labels = (it.labels || []).map(l => l.name);
         const rw = extractReward(it.title, it.body, labels);
         return {
           id: `gh-${it.id}`,
-          source: 'GitHub Bounty',
+          source: 'GitHub',
           title: it.title,
-          org: repo || 'GitHub Repository',
+          org: repo || 'GitHub Repo',
           url: it.html_url,
           rewardText: rw.text,
           rewardUsd: rw.usd,
-          labels: labels.slice(0, 4),
+          comments: it.comments || 0,
+          labels: labels.slice(0, 3),
           createdAt: it.created_at,
           body: it.body || ''
         };
       });
     }
 
-    async function fetchRemotiveSignalItems(kw) {
+    async function fetchRemotiveItems(kw) {
       const catMap = {
         all: '',
+        writing: 'writing',
         python: 'software-dev',
         frontend: 'software-dev',
         security: 'devops',
-        web3: 'software-dev',
         docs: 'writing'
       };
       const qs = new URLSearchParams();
       if (catMap[appState.category]) qs.set('category', catMap[appState.category]);
-      if (kw) qs.set('search', kw);
-      qs.set('limit', '18');
+      if (kw) qs.set('search', kw.split(/\s+/)[0]);
+      qs.set('limit', '15');
 
       const res = await fetch(`https://remotive.com/api/remote-jobs?${qs.toString()}`);
       if (!res.ok) throw new Error(`Remotive ${res.status}`);
       const data = await res.json();
-      const jobs = Array.isArray(data.jobs) ? data.jobs : [];
-
-      return jobs.slice(0, 18).map(j => {
+      return (data.jobs || []).slice(0, 15).map(j => {
         const plain = (j.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.title, j.salary || '', []);
         return {
           id: `rem-${j.id}`,
-          source: 'Remote Contract',
+          source: 'Remotive',
           title: j.title,
           org: j.company_name || 'Remote Client',
           url: j.url,
           rewardText: j.salary || rw.text,
           rewardUsd: rw.usd,
-          labels: [j.category || 'Remote', j.job_type || 'Contract'].filter(Boolean),
+          labels: ['Remotive', j.category || 'Remote'].filter(Boolean),
           createdAt: j.publication_date,
+          body: plain
+        };
+      });
+    }
+
+    async function fetchJobicyItems(kw) {
+      const qs = new URLSearchParams({ count: '15' });
+      if (appState.category === 'writing') qs.set('industry', 'copywriting');
+      else if (kw) qs.set('tag', kw.split(/\s+/)[0]);
+
+      const res = await fetch(`https://jobicy.com/api/v2/remote-jobs?${qs.toString()}`);
+      if (!res.ok) throw new Error(`Jobicy ${res.status}`);
+      const data = await res.json();
+      return (data.jobs || []).slice(0, 15).map(j => {
+        const plain = (j.jobExcerpt || j.jobDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const rw = extractReward(j.jobTitle, plain, []);
+        return {
+          id: `job-${j.id}`,
+          source: 'Jobicy',
+          title: j.jobTitle,
+          org: j.companyName || 'Remote Team',
+          url: j.url,
+          rewardText: rw.text,
+          rewardUsd: rw.usd,
+          labels: ['Jobicy', j.jobType || 'Remote'].filter(Boolean),
+          createdAt: j.pubDate,
+          body: plain
+        };
+      });
+    }
+
+    async function fetchArbeitnowItems(kw) {
+      const res = await fetch('https://www.arbeitnow.com/api/job-board-api');
+      if (!res.ok) throw new Error(`Arbeitnow ${res.status}`);
+      const data = await res.json();
+      const q = (kw || '').toLowerCase().trim();
+      const jobs = (data.data || []).filter(j => {
+        if (!q) return true;
+        const blob = `${j.title || ''} ${j.description || ''} ${(j.tags || []).join(' ')}`.toLowerCase();
+        return q.split(/\s+/).some(term => blob.includes(term));
+      });
+      return jobs.slice(0, 12).map((j, i) => {
+        const plain = (j.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const rw = extractReward(j.title, plain, j.tags || []);
+        return {
+          id: `arb-${i}-${encodeURIComponent(j.slug || i)}`,
+          source: 'Arbeitnow',
+          title: j.title,
+          org: j.company_name || 'Remote Employer',
+          url: j.url,
+          rewardText: rw.text,
+          rewardUsd: rw.usd,
+          labels: ['Arbeitnow', ...(j.tags || []).slice(0, 2)],
+          createdAt: j.created_at ? new Date(j.created_at * 1000).toISOString() : new Date().toISOString(),
           body: plain
         };
       });
@@ -1093,7 +1178,7 @@
         grid.innerHTML = `
           <div class="col-span-full bg-obsidian-900 border border-obsidian-700 rounded-2xl p-8 text-center space-y-2">
             <div class="text-sm font-bold text-white">No high-signal matches for this filter</div>
-            <p class="text-xs text-zinc-400">Try <strong>All Live</strong> or click a Quick Scan chip above.</p>
+            <p class="text-xs text-zinc-400">Try <strong>All Signal</strong> or click a Quick Scan chip above.</p>
           </div>
         `;
         return;
@@ -1103,10 +1188,15 @@
         <article class="bg-obsidian-900/95 border border-obsidian-700/90 hover:border-emerald-500/60 rounded-2xl p-5 flex flex-col justify-between gap-4 transition">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                ${escapeHtml(gig.rewardText)}
-              </span>
-              <span class="text-[11px] font-mono text-zinc-400">${escapeHtml(formatRelative(gig.createdAt))}</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-obsidian-950 text-zinc-300 border border-obsidian-700">
+                  ${escapeHtml(gig.source)}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  ${escapeHtml(gig.rewardText)}
+                </span>
+              </div>
+              <span class="text-[11px] font-mono text-emerald-400">SIG ${escapeHtml(gig.signalScore || 80)} &bull; ${escapeHtml(formatRelative(gig.createdAt))}</span>
             </div>
 
             <div>
@@ -1145,7 +1235,7 @@
         showToast('Please enter both Title and Requirements.', 'amber');
         return;
       }
-      const rewardText = document.getElementById('cust-reward').value.trim() || '$100 Bounty';
+      const rewardText = document.getElementById('cust-reward').value.trim() || '$100 Fixed';
       const rw = extractReward(rewardText, '', []);
       appState.activeGig = {
         id: `custom-${Date.now()}`,
@@ -1155,6 +1245,7 @@
         url: document.getElementById('cust-url').value.trim() || 'https://github.com',
         rewardText,
         rewardUsd: rw.usd || 100,
+        signalScore: 95,
         labels: ['custom', 'signal'],
         createdAt: new Date().toISOString(),
         body
@@ -1166,7 +1257,7 @@
     }
 
     // =========================================================================
-    // VIEW 2: 2. EXECUTION STUDIO (4 ENGINES + QA CHECKLIST)
+    // VIEW 2: EXECUTION STUDIO
     // =========================================================================
     function loadDefaultStudioGig() {
       appState.activeGig = FALLBACK_SIGNAL_GIGS[0];
@@ -1182,7 +1273,7 @@
       const lower = `${gig.title} ${(gig.labels || []).join(' ')}`.toLowerCase();
       if (/audit|security|vuln/.test(lower)) {
         selectEngine('audit');
-      } else if (/doc|guide|spec|architecture/.test(lower)) {
+      } else if (/doc|guide|spec|architecture|copy|content|writer|seo/.test(lower)) {
         selectEngine('spec');
       } else {
         selectEngine('code');
@@ -1197,9 +1288,9 @@
       if (!g) return;
       document.getElementById('st-badge-source').textContent = g.source;
       document.getElementById('st-badge-reward').textContent = g.rewardText;
-      document.getElementById('st-badge-meta').textContent = 'Signal Filtered';
+      document.getElementById('st-badge-meta').textContent = `Signal ${g.signalScore || 85}/100`;
       document.getElementById('st-title').textContent = g.title;
-      document.getElementById('st-sub').textContent = `${g.org} • ${g.url}`;
+      document.getElementById('st-sub').textContent = `${g.org} \u2022 ${g.url}`;
       document.getElementById('st-ext-link').href = g.url;
       document.getElementById('st-labels-inline').textContent = (g.labels || []).join(', ') || 'signal';
       document.getElementById('st-spec-org').textContent = g.org;
@@ -1279,7 +1370,6 @@ if __name__ == "__main__":
  */
 
 export async function runDeliverable(input = {}) {
-  // Scope: ${scopeSummary}
   if (!input || typeof input !== 'object') {
     throw new Error('Invalid input object');
   }
@@ -1371,14 +1461,13 @@ Reviewed target scope and edge cases. Below are prioritized findings and concret
 **Author:** ${appState.profile.github}
 
 ## Overview
-Clear implementation guide and technical specification covering requirements, architecture, and verification steps.
+Clear, structured deliverable covering core requirements, audience value, and verification details.
 
-## Architecture & Steps
-1. **Setup & Configuration:** Configure environment variables and dependencies cleanly.
-2. **Core Execution:** Run primary workflow and verify deterministic outputs.
-3. **Testing & Handoff:** Confirm edge cases pass with zero regressions.`;
+## Key Sections
+1. **Context & Objective:** ${scopeSummary}
+2. **Execution & Structure:** Clear headings, scannable points, and accurate details.
+3. **Quality & Proofread Pass:** Checked clarity, tone, and consistency before delivery.`;
       } else {
-        // Engine 04: PR & Escrow Claim
         const walletLine = appState.profile.wallet
           ? `- **Base / EVM USDC Wallet:** \`${appState.profile.wallet}\``
           : '- **Base / EVM USDC Wallet:** _(Set in Payout Profile if applicable)_';
@@ -1386,18 +1475,18 @@ Clear implementation guide and technical specification covering requirements, ar
           ? `- **Payout Email / Handle:** \`${appState.profile.email}\``
           : '';
 
-        editor.value = `## Bounty Submission & Payout Claim
+        editor.value = `## Bounty / Gig Submission & Payout Claim
 
 **Task:** ${g.title}  
 **Source URL:** ${g.url}  
 **Contributor:** ${appState.profile.github}
 
 ### Deliverable Summary
-- Completed implementation / audit / specification matching the task scope.
-- Verified edge cases and error handling.
+- Completed deliverable matching the task scope and acceptance criteria.
+- Verified edge cases, formatting, and clarity.
 
 ### Payout Destination
-- **GitHub:** ${appState.profile.github}
+- **Handle:** ${appState.profile.github}
 ${walletLine}
 ${emailLine}
 
@@ -1456,7 +1545,7 @@ ${appState.profile.signoff}`;
     }
 
     // =========================================================================
-    // VIEW 3: 3. PAYOUT LEDGER & JSON BACKUP
+    // VIEW 3: PAYOUT LEDGER
     // =========================================================================
     function loadSavedLedger() {
       try {
@@ -1569,12 +1658,12 @@ ${appState.profile.signoff}`;
 
     function exportLedgerBackup() {
       const dump = {
-        app: 'VENTURE_FORGE_v3.1',
+        app: 'VENTURE_FORGE_v3.2',
         exportedAt: new Date().toISOString(),
         profile: appState.profile,
         ledger: appState.ledger
       };
-      triggerDownload('venture_forge_v31_backup.json', JSON.stringify(dump, null, 2));
+      triggerDownload('venture_forge_v32_backup.json', JSON.stringify(dump, null, 2));
       showToast('Exported JSON backup!');
     }
 
@@ -1623,7 +1712,7 @@ ${appState.profile.signoff}`;
 
       document.getElementById('ldg-paid-main').textContent = `$${paidTotal.toFixed(2)}`;
       const ngnPaid = paidTotal * (Number(appState.profile.ngnRate) || 1650);
-      document.getElementById('ldg-paid-sub').textContent = `₦${ngnPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })} (@ ₦${appState.profile.ngnRate}/$)`;
+      document.getElementById('ldg-paid-sub').textContent = `\u20A6${ngnPaid.toLocaleString('en-US', { maximumFractionDigits: 0 })} (@ \u20A6${appState.profile.ngnRate}/$)`;
       document.getElementById('ldg-sub-main').textContent = `$${submittedTotal.toFixed(2)}`;
       document.getElementById('ldg-count-main').textContent = appState.ledger.length;
 
@@ -1653,7 +1742,7 @@ ${appState.profile.signoff}`;
                   ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
                   : 'bg-zinc-800 text-zinc-300 border border-zinc-700'
               }">${escapeHtml(rec.status)}</span>
-              <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(rec.org)} • ${escapeHtml(rec.updatedAt)}</span>
+              <span class="text-[11px] font-mono text-zinc-500">${escapeHtml(rec.org)} &bull; ${escapeHtml(rec.updatedAt)}</span>
             </div>
             <a href="${escapeHtml(rec.url)}" target="_blank" rel="noopener noreferrer" class="block text-sm font-bold text-white hover:text-emerald-400 truncate">
               ${escapeHtml(rec.title)}
@@ -1687,5 +1776,4 @@ ${appState.profile.signoff}`;
     }
   </script>
 </body>
-</html>
-```
+  </html>
