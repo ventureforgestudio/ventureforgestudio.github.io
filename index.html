@@ -235,7 +235,7 @@
             </div>
             <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Active Matching Gigs &amp; Bounties</h2>
             <p class="text-xs text-zinc-400 mt-0.5">
-              Pre-filtered to <strong>worldwide/open gigs</strong> in writing, copywriting, content/video, scripts, web/API tasks, and bounties.
+              Automatically filtered to <strong>worldwide/open gigs</strong> in writing, copywriting, content/video, scripts, web/API tasks, and bounties.
             </p>
           </div>
 
@@ -252,7 +252,7 @@
           </div>
         </div>
 
-        <!-- Compact Search Bar Only (No Extra Clutter) -->
+        <!-- Clean Narrow Search Input -->
         <div class="relative">
           <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
@@ -732,9 +732,9 @@
       const bodyLower = (item.body || '').toLowerCase();
       const combined = `${titleLower} ${locLower} ${(item.org || '').toLowerCase()} ${bodyLower} ${(item.labels || []).join(' ').toLowerCase()}`;
 
-      if ((item.body || '').trim().length < 30) return null;
+      if ((item.body || '').trim().length < 25) return null;
 
-      // 1. Hard-block paywalls, fee traps, bots, non-English/EU tags, region locks & heavy roles
+      // 1. Hard-block paywalls, fee traps, bots, non-English/EU tags, heavy/region-locked roles
       const hardBlock = [
         'iapwe', 'may require payment', 'pay to apply', 'membership fee',
         'bounty-bot', 'bounty encontrado en web3', 'monto: ver enlace',
@@ -744,9 +744,11 @@
         'follow on tiktok', 'retweet to win',
         'm/w/d', 'w/m/d', 'werkstudent', 'german-speaking', 'deutsch',
         'berlin', 'munich', 'stuttgart', 'zurich', 'vienna',
+        'hong kong', 'malaysia', 'singapore',
         'united states', 'us only', 'us remote', 'usa only', 'u.s. only',
         'canada only', 'uk only', 'united kingdom only', 'eu only',
         'lpn', 'lvn', 'nurse', 'anesthesia', 'board-certified', 'intern',
+        'database administrator', 'dba', 'postgresql',
         'world model', 'world-model', 'continual learning', 'continual-learning',
         'tensor primitives', 'latent-model', 'belief graphs', 'test-time adaptation',
         'action-conditioned', 'active inference', 'epistemic planning',
@@ -760,41 +762,40 @@
         return null;
       }
 
-      // Reject explicit single-country restrictions unless worldwide/global is explicitly stated
       const hasCountryRestriction =
-        /\b(united states|usa|u\.s\.|uk|united kingdom|germany|canada|australia|france|spain|netherlands)\b/.test(locLower) &&
+        /\b(united states|usa|u\.s\.|uk|united kingdom|germany|canada|australia|france|spain|netherlands|singapore|malaysia|hong kong)\b/.test(locLower) &&
         !/\b(worldwide|global|anywhere|international)\b/.test(combined);
       if (hasCountryRestriction) return null;
 
-      // 2. Must match target lanes (writing, copy, content/video, scripts, web/API, bounties)
+      // 2. Match target lanes (stronger weight on title & gig/writing/script/bounty keywords)
       const targetLaneTerms = [
         'copywriter', 'copywriting', 'freelance writer', 'content writer', 'content creator',
         'youtube', 'video', 'script', 'python', 'automation', 'api', 'webhook', 'cli',
         'bounty', 'freelance', 'contract', 'hourly', 'per word', 'per 100 words',
-        'fixed', 'docs', 'documentation', 'bug', 'fix', 'patch', 'audit', 'seo'
+        'fixed', 'docs', 'documentation', 'bug', 'fix', 'patch', 'audit', 'seo', 'writer', 'writing'
       ];
-      const laneHits = targetLaneTerms.filter(t => combined.includes(t));
-      if (laneHits.length === 0) return null;
+      const titleLaneHits = targetLaneTerms.filter(t => titleLower.includes(t)).length;
+      const bodyLaneHits = targetLaneTerms.filter(t => combined.includes(t)).length;
+      if (bodyLaneHits === 0) return null;
 
-      // Demote heavy full-time corporate/engineering/management titles
+      // Block heavy corporate/senior/management titles
       const heavyCorporateTitles = [
         'full-stack developer', 'full-stack engineer', 'senior react', 'lead ai engineer',
         'data engineer', 'platform engineer', 'erp specialist', 'head of marketing',
         'tier iii', 'client service manager', 'vp ', 'vice president', 'director',
-        'chief ', 'principal ', 'staff '
+        'chief ', 'principal ', 'staff ', 'administrator'
       ];
       if (heavyCorporateTitles.some(r => titleLower.includes(r))) return null;
 
-      let score = 55;
-
-      // Worldwide / global / remote signal boost
+      let score = 56;
       if (/\b(worldwide|global|anywhere|international)\b/.test(combined)) {
-        score += 20;
+        score += 18;
       } else if (/\bremote\b/.test(combined)) {
         score += 10;
       }
 
-      score += Math.min(25, laneHits.length * 6);
+      score += Math.min(20, titleLaneHits * 10);
+      score += Math.min(18, bodyLaneHits * 4);
 
       if (/\/hour|per 100 words|per word|fixed|bounty|freelance/i.test(combined)) {
         score += 12;
@@ -802,9 +803,9 @@
       if (item.source === 'GitHub') score += 10;
       if ((item.rewardUsd || 0) > 0) score += 8;
       if (typeof item.comments === 'number' && item.comments <= 2) score += 6;
-      if (/\$\s?\d{2,3}k/i.test(item.rewardText || '')) score -= 18;
+      if (/\$\s?\d{2,3}k/i.test(item.rewardText || '')) score -= 10;
 
-      if (score < 62) return null;
+      if (score < 54) return null;
 
       return { ...item, signalScore: Math.min(99, score) };
     }
@@ -967,13 +968,13 @@
     }
 
     async function fetchRemotiveItems(kw) {
-      const qs = new URLSearchParams({ limit: '20' });
+      const qs = new URLSearchParams({ limit: '25' });
       if (kw) qs.set('search', kw.split(/\s+/)[0]);
 
       const res = await fetch(`https://remotive.com/api/remote-jobs?${qs.toString()}`);
       if (!res.ok) throw new Error(`Remotive ${res.status}`);
       const data = await res.json();
-      return (data.jobs || []).slice(0, 20).map(j => {
+      return (data.jobs || []).slice(0, 25).map(j => {
         const plain = (j.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.title, j.salary || '', []);
         return {
@@ -993,13 +994,13 @@
     }
 
     async function fetchJobicyItems(kw) {
-      const qs = new URLSearchParams({ count: '20' });
+      const qs = new URLSearchParams({ count: '25' });
       if (kw) qs.set('tag', kw.split(/\s+/)[0]);
 
       const res = await fetch(`https://jobicy.com/api/v2/remote-jobs?${qs.toString()}`);
       if (!res.ok) throw new Error(`Jobicy ${res.status}`);
       const data = await res.json();
-      return (data.jobs || []).slice(0, 20).map(j => {
+      return (data.jobs || []).slice(0, 25).map(j => {
         const plain = (j.jobExcerpt || j.jobDescription || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.jobTitle, plain, []);
         const loc = Array.isArray(j.jobGeo) ? j.jobGeo.join(', ') : (j.jobGeo || 'Remote');
@@ -1029,7 +1030,7 @@
         const blob = `${j.title || ''} ${j.description || ''} ${(j.tags || []).join(' ')}`.toLowerCase();
         return q.split(/\s+/).some(term => blob.includes(term));
       });
-      return jobs.slice(0, 15).map((j, i) => {
+      return jobs.slice(0, 20).map((j, i) => {
         const plain = (j.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         const rw = extractReward(j.title, plain, j.tags || []);
         return {
