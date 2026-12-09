@@ -673,10 +673,19 @@
         .replace(/"/g, '&quot;');
     }
 
-    function copyText(text, successMsg) {
+    async function copyText(text, successMsg) {
+      const value = String(text ?? '');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(value);
+          showToast(successMsg || 'Copied to clipboard!');
+          return;
+        }
+      } catch (e) {}
+
       try {
         const ta = document.createElement('textarea');
-        ta.value = text;
+        ta.value = value;
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
@@ -724,7 +733,7 @@
     }
 
     // =========================================================================
-    // v3.6 EXACT SIGNAL FILTER: WORLDWIDE + TARGET LANES + NO NOISE/PAYWALLS
+    // v3.6 FINAL SIGNAL FILTER: WORLDWIDE + TARGET LANES + NO NOISE/PAYWALLS
     // =========================================================================
     function scoreAndFilterListing(item) {
       const titleLower = (item.title || '').toLowerCase();
@@ -734,7 +743,7 @@
 
       if ((item.body || '').trim().length < 25) return null;
 
-      // 1. Hard-block paywalls, fee traps, bots, non-English/EU tags, heavy/region-locked roles
+      // 1. Hard-block paywalls, fee traps, bots, non-English/EU/LATAM/APAC region locks & heavy roles
       const hardBlock = [
         'iapwe', 'may require payment', 'pay to apply', 'membership fee',
         'bounty-bot', 'bounty encontrado en web3', 'monto: ver enlace',
@@ -743,10 +752,11 @@
         'monto: $0', 'reward: $0', 'bounty reward: $0', 'janzeer',
         'follow on tiktok', 'retweet to win',
         'm/w/d', 'w/m/d', 'werkstudent', 'german-speaking', 'deutsch',
-        'berlin', 'munich', 'stuttgart', 'zurich', 'vienna',
-        'hong kong', 'malaysia', 'singapore',
+        'berlin', 'munich', 'stuttgart', 'zurich', 'vienna', 'frankfurt', 'hamburg',
+        'hong kong', 'malaysia', 'singapore', 'argentina', 'brazil', 'mexico', 'colombia',
+        'philippines', 'india only', 'nigeria only', 'south africa only',
         'united states', 'us only', 'us remote', 'usa only', 'u.s. only',
-        'canada only', 'uk only', 'united kingdom only', 'eu only',
+        'canada only', 'uk only', 'united kingdom only', 'eu only', 'emea only',
         'lpn', 'lvn', 'nurse', 'anesthesia', 'board-certified', 'intern',
         'database administrator', 'dba', 'postgresql',
         'world model', 'world-model', 'continual learning', 'continual-learning',
@@ -762,12 +772,25 @@
         return null;
       }
 
+      // Reject explicit regional restrictions unless worldwide/global/anywhere/international is stated
+      const isExplicitWorldwide = /\b(worldwide|global|anywhere|international)\b/.test(combined);
       const hasCountryRestriction =
-        /\b(united states|usa|u\.s\.|uk|united kingdom|germany|canada|australia|france|spain|netherlands|singapore|malaysia|hong kong)\b/.test(locLower) &&
-        !/\b(worldwide|global|anywhere|international)\b/.test(combined);
+        /\b(united states|usa|u\.s\.|uk|united kingdom|germany|canada|australia|france|spain|netherlands|singapore|malaysia|hong kong|argentina|brazil|mexico|colombia|philippines|india|nigeria|south africa)\b/.test(locLower) &&
+        !isExplicitWorldwide;
       if (hasCountryRestriction) return null;
 
-      // 2. Match target lanes (stronger weight on title & gig/writing/script/bounty keywords)
+      // 2. Block heavy engineering / senior / sr. / management / developer / administrator titles
+      const blockedTitleTerms = [
+        'sr.', 'senior ', 'junior ', 'lead ', 'head of ', 'vp ', 'vice president',
+        'director', 'chief ', 'principal ', 'staff ', 'administrator',
+        'full-stack', 'fullstack', 'backend engineer', 'frontend engineer',
+        'software engineer', 'ai engineer', 'analytics engineer', 'data engineer',
+        'platform engineer', 'erp specialist', 'tier iii', 'client service manager',
+        'developer', 'engineer'
+      ];
+      if (blockedTitleTerms.some(r => titleLower.includes(r))) return null;
+
+      // 3. Match target lanes (writing, copy, content/video, scripts, web/API fixes, bounties)
       const targetLaneTerms = [
         'copywriter', 'copywriting', 'freelance writer', 'content writer', 'content creator',
         'youtube', 'video', 'script', 'python', 'automation', 'api', 'webhook', 'cli',
@@ -778,25 +801,19 @@
       const bodyLaneHits = targetLaneTerms.filter(t => combined.includes(t)).length;
       if (bodyLaneHits === 0) return null;
 
-      // Block heavy corporate/senior/management titles
-      const heavyCorporateTitles = [
-        'full-stack developer', 'full-stack engineer', 'senior react', 'lead ai engineer',
-        'data engineer', 'platform engineer', 'erp specialist', 'head of marketing',
-        'tier iii', 'client service manager', 'vp ', 'vice president', 'director',
-        'chief ', 'principal ', 'staff ', 'administrator'
-      ];
-      if (heavyCorporateTitles.some(r => titleLower.includes(r))) return null;
-
       let score = 56;
-      if (/\b(worldwide|global|anywhere|international)\b/.test(combined)) {
-        score += 18;
+      if (isExplicitWorldwide) {
+        score += 20;
       } else if (/\bremote\b/.test(combined)) {
         score += 10;
       }
 
-      score += Math.min(20, titleLaneHits * 10);
-      score += Math.min(18, bodyLaneHits * 4);
+      score += Math.min(24, titleLaneHits * 12);
+      score += Math.min(16, bodyLaneHits * 4);
 
+      if (/copywriter|copywriting|freelance writer|content writer|content creator|youtube|writer|writing|seo/i.test(titleLower)) {
+        score += 10;
+      }
       if (/\/hour|per 100 words|per word|fixed|bounty|freelance/i.test(combined)) {
         score += 12;
       }
@@ -805,7 +822,7 @@
       if (typeof item.comments === 'number' && item.comments <= 2) score += 6;
       if (/\$\s?\d{2,3}k/i.test(item.rewardText || '')) score -= 10;
 
-      if (score < 54) return null;
+      if (score < 58) return null;
 
       return { ...item, signalScore: Math.min(99, score) };
     }
@@ -1584,7 +1601,9 @@ ${appState.profile.signoff}`;
           }
           if (data.profile) {
             appState.profile = { ...appState.profile, ...data.profile };
-            localStorage.setItem(KEY_PROFILE, JSON.stringify(appState.profile));
+            try {
+              localStorage.setItem(KEY_PROFILE, JSON.stringify(appState.profile));
+            } catch (err) {}
             loadSavedProfile();
           }
           showToast('Backup imported!');
